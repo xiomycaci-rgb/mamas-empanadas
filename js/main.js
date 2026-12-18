@@ -9,11 +9,11 @@
       'nav.catering': 'Catering',
       'nav.visit': 'Visit',
       'vegan': 'Vegan Mode',
-      'hero.title': 'Handmade Argentine Empanadas & Wine in Kallio, Helsinki',
-      'hero.chip': 'Vaasankatu 11 · Open Today',
-      'hero.cta1': 'See the Empanadas',
+      'hero.title': 'Mama’s Empanadas: handmade Argentine empanadas in Kallio, Helsinki',
+      'hero.sub': 'Empanadas & wine · family recipes, made by hand every day',
+      'hero.chip': 'Vaasankatu 11 · Kallio',
+      'hero.cta1': 'See the empanadas',
       'hero.cta2': 'Catering & Boxes',
-      'hero.note': 'made by hand',
       'emp.title': 'The empanadas',
       'emp.lead': 'Four shapes, so you always know which one you’re holding.',
       'd1.desc': 'The house classic, folded by hand and sealed with a braided edge.',
@@ -29,7 +29,7 @@
       'local.title': 'Empanadas & Wine',
       'local.p1': 'Step into the orange room on Vaasankatu. The menu hangs on the wall, the empanadas are made by hand, and there’s wine to go with them.',
       'local.p2': 'Come for a quick bite after work or stay for a glass. Kallio is right outside the door.',
-      'local.note': 'our wall is the menu',
+      'local.note': 'cheers',
       'local.cta': 'Find us',
       'cat.title': 'Catering & Boxes',
       'cat.lead': 'Empanadas for office lunches, launches and parties anywhere in Helsinki. Handmade and easy to share.',
@@ -64,11 +64,11 @@
       'nav.catering': 'Catering',
       'nav.visit': 'Käy meillä',
       'vegan': 'Vegaanitila',
-      'hero.title': 'Käsintehdyt argentiinalaiset empanadat ja viini Kalliossa, Helsingissä',
-      'hero.chip': 'Vaasankatu 11 · Auki tänään',
+      'hero.title': 'Mama’s Empanadas: käsintehtyjä argentiinalaisia empanadoja Kalliossa, Helsingissä',
+      'hero.sub': 'Empanadas & wine · perhereseptejä, käsin tehtyinä joka päivä',
+      'hero.chip': 'Vaasankatu 11 · Kallio',
       'hero.cta1': 'Katso empanadat',
       'hero.cta2': 'Catering ja boxit',
-      'hero.note': 'käsintehty',
       'emp.title': 'Empanadat',
       'emp.lead': 'Neljä muotoa, joten tiedät aina, mikä on kädessäsi.',
       'd1.desc': 'Talon klassikko, käsin taiteltu ja kiinni punotulla reunalla.',
@@ -84,7 +84,7 @@
       'local.title': 'Empanadas & Wine',
       'local.p1': 'Astu oranssiin huoneeseen Vaasankadulla. Menu roikkuu seinällä, empanadat tehdään käsin ja viini kuuluu asiaan.',
       'local.p2': 'Tule pikaiselle haukkaukselle työpäivän jälkeen tai jää lasilliselle. Kallio on heti oven takana.',
-      'local.note': 'seinä on menumme',
+      'local.note': 'kippis',
       'local.cta': 'Löydä meille',
       'cat.title': 'Catering ja boxit',
       'cat.lead': 'Empanadoja toimistolounaille, julkaisuihin ja juhliin kaikkialle Helsinkiin. Käsintehtyjä ja helppo jakaa.',
@@ -168,7 +168,18 @@
   const dock = document.getElementById('dock');
   const hero = document.querySelector('.hero');
 
+  const glass = document.getElementById('glass');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function glassFill() {
+    if (reduceMotion) { glass.style.setProperty('--fill', 1); return; }
+    const top = glass.getBoundingClientRect().top, vh = window.innerHeight;
+    const start = vh * 0.95, end = vh * 0.3;
+    const p = Math.min(1, Math.max(0, (start - top) / (start - end)));
+    glass.style.setProperty('--fill', p.toFixed(3));
+  }
+
   function onScroll() {
+    glassFill();
     const past = hero.getBoundingClientRect().bottom < 120;
     header.classList.toggle('is-scrolled', past);
     dock.classList.toggle('is-visible', past);
