@@ -1,0 +1,240 @@
+(() => {
+  'use strict';
+
+  /* ---------- Textos EN / FI ---------- */
+  const I18N = {
+    en: {
+      'nav.empanadas': 'Empanadas',
+      'nav.local': 'Empanadas & Wine',
+      'nav.catering': 'Catering',
+      'nav.visit': 'Visit',
+      'vegan': 'Vegan Mode',
+      'hero.title': 'Handmade Argentine Empanadas & Wine in Kallio, Helsinki',
+      'hero.chip': 'Vaasankatu 11 · Open Today',
+      'hero.cta1': 'See the Empanadas',
+      'hero.cta2': 'Catering & Boxes',
+      'hero.note': 'made by hand',
+      'emp.title': 'The empanadas',
+      'emp.lead': 'Four shapes, so you always know which one you’re holding.',
+      'd1.desc': 'The house classic, folded by hand and sealed with a braided edge.',
+      'd2.desc': 'Four cheeses in a round, golden little pie.',
+      'd3.desc': 'The green one, twisted into a ring.',
+      'd4.desc': 'Sweet corn humita folded into a square. Fully plant-based.',
+      'tag': 'Plant-based',
+      'sweet.title': 'Something sweet',
+      's1.desc': 'Rich and creamy with a lightly caramelized top, served with seasonal jam.',
+      's2.desc': 'Espresso-soaked ladyfingers layered with mascarpone and cocoa.',
+      's3.desc': 'Argentine cookie filled with sweet and creamy dulce de leche.',
+      's4.desc': 'Argentine chocolate cookie filled with sweet and creamy dulce de leche, covered with chocolate.',
+      'local.title': 'Empanadas & Wine',
+      'local.p1': 'Step into the orange room on Vaasankatu. The menu hangs on the wall, the empanadas are made by hand, and there’s wine to go with them.',
+      'local.p2': 'Come for a quick bite after work or stay for a glass. Kallio is right outside the door.',
+      'local.note': 'our wall is the menu',
+      'local.cta': 'Find us',
+      'cat.title': 'Catering & Boxes',
+      'cat.lead': 'Empanadas for office lunches, launches and parties anywhere in Helsinki. Handmade and easy to share.',
+      'cat.f1.t': 'Office lunches',
+      'cat.f1.d': 'A tray for the team, with a vegan option for everyone who needs one.',
+      'cat.f2.t': 'Events & parties',
+      'cat.f2.d': 'Platters for launches, birthdays and gatherings of any size.',
+      'cat.f3.t': 'Boxes to go',
+      'cat.f3.d': 'Ready-to-share boxes, simple to carry and serve.',
+      'plan.title': 'Plan your order',
+      'plan.guests': 'Guests',
+      'plan.occ': 'Occasion',
+      'plan.snack': 'Snacks',
+      'plan.meal': 'Full meal',
+      'plan.vegan': 'Vegan guests',
+      'plan.total': 'About {n} empanadas',
+      'plan.veg': '{v} of them Humita Vegan',
+      'plan.novegan': 'No vegan guests added',
+      'plan.hint': 'A rough guide. We confirm the real numbers when you call.',
+      'plan.call': 'Call',
+      'plan.copy': 'Copy my request',
+      'plan.copied': 'Copied!',
+      'plan.req': 'Hi Mama’s! I’d like a catering quote: {g} guests, {o}, about {n} empanadas{v}.',
+      'plan.req.vegan': ' ({v} Humita Vegan)',
+      'visit.title': 'Come by',
+      'visit.maps': 'Open in Maps',
+      'dock.cta': 'Catering'
+    },
+    fi: {
+      'nav.empanadas': 'Empanadat',
+      'nav.local': 'Empanadas & Wine',
+      'nav.catering': 'Catering',
+      'nav.visit': 'Käy meillä',
+      'vegan': 'Vegaanitila',
+      'hero.title': 'Käsintehdyt argentiinalaiset empanadat ja viini Kalliossa, Helsingissä',
+      'hero.chip': 'Vaasankatu 11 · Auki tänään',
+      'hero.cta1': 'Katso empanadat',
+      'hero.cta2': 'Catering ja boxit',
+      'hero.note': 'käsintehty',
+      'emp.title': 'Empanadat',
+      'emp.lead': 'Neljä muotoa, joten tiedät aina, mikä on kädessäsi.',
+      'd1.desc': 'Talon klassikko, käsin taiteltu ja kiinni punotulla reunalla.',
+      'd2.desc': 'Neljä juustoa pyöreässä, kultaisessa pikkupiirakassa.',
+      'd3.desc': 'Vihreä, renkaaksi kierretty empanada.',
+      'd4.desc': 'Makeaa maissia sisältävä humita neliöksi taiteltuna. Täysin kasvipohjainen.',
+      'tag': 'Kasvipohjainen',
+      'sweet.title': 'Jotain makeaa',
+      's1.desc': 'Täyteläinen ja kermainen, kevyesti karamellisoitu pinta. Tarjoillaan kausihillon kanssa.',
+      's2.desc': 'Espressoon kastettuja savoiardi-keksejä kerrostettuna mascarponen ja kaakaon kanssa.',
+      's3.desc': 'Argentiinalainen keksi, jonka välissä makeaa ja kermaista dulce de lechea.',
+      's4.desc': 'Argentiinalainen suklaakeksi, jonka välissä makeaa ja kermaista dulce de lechea. Suklaakuorrutteella.',
+      'local.title': 'Empanadas & Wine',
+      'local.p1': 'Astu oranssiin huoneeseen Vaasankadulla. Menu roikkuu seinällä, empanadat tehdään käsin ja viini kuuluu asiaan.',
+      'local.p2': 'Tule pikaiselle haukkaukselle työpäivän jälkeen tai jää lasilliselle. Kallio on heti oven takana.',
+      'local.note': 'seinä on menumme',
+      'local.cta': 'Löydä meille',
+      'cat.title': 'Catering ja boxit',
+      'cat.lead': 'Empanadoja toimistolounaille, julkaisuihin ja juhliin kaikkialle Helsinkiin. Käsintehtyjä ja helppo jakaa.',
+      'cat.f1.t': 'Toimistolounaat',
+      'cat.f1.d': 'Vati tiimille, ja vegaaninen vaihtoehto kaikille, jotka sitä tarvitsevat.',
+      'cat.f2.t': 'Tapahtumat ja juhlat',
+      'cat.f2.d': 'Tarjoiluvadit julkaisuihin, syntymäpäiville ja kaiken kokoisiin kokoontumisiin.',
+      'cat.f3.t': 'Boxit mukaan',
+      'cat.f3.d': 'Jaettavaksi valmiit boxit, helppo kantaa ja tarjoilla.',
+      'plan.title': 'Suunnittele tilauksesi',
+      'plan.guests': 'Vieraita',
+      'plan.occ': 'Tilaisuus',
+      'plan.snack': 'Pikku purtavaa',
+      'plan.meal': 'Koko ateria',
+      'plan.vegan': 'Vegaanivieraita',
+      'plan.total': 'Noin {n} empanadaa',
+      'plan.veg': 'joista {v} Humita Vegan',
+      'plan.novegan': 'Ei vegaanivieraita',
+      'plan.hint': 'Suuntaa antava arvio. Varmistamme tarkat määrät puhelussa.',
+      'plan.call': 'Soita',
+      'plan.copy': 'Kopioi pyyntöni',
+      'plan.copied': 'Kopioitu!',
+      'plan.req': 'Hei Mama’s! Haluaisin tarjouksen cateringista: {g} vierasta, {o}, noin {n} empanadaa{v}.',
+      'plan.req.vegan': ' (joista {v} Humita Vegan)',
+      'visit.title': 'Tule käymään',
+      'visit.maps': 'Avaa kartassa',
+      'dock.cta': 'Catering'
+    }
+  };
+
+  const root = document.documentElement;
+  let lang = 'en';
+
+  const t = (key, vars = {}) => {
+    let s = (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+    for (const k in vars) s = s.replace('{' + k + '}', vars[k]);
+    return s;
+  };
+
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* sin almacenamiento */ } }
+  };
+
+  /* ---------- Idioma ---------- */
+  function applyLang(next) {
+    lang = next;
+    root.lang = next;
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (I18N[lang][key] !== undefined) el.textContent = I18N[lang][key];
+    });
+    document.querySelectorAll('[data-lang]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.lang === next));
+    });
+    document.title = next === 'fi'
+      ? 'Mama’s Empanadas · Käsintehdyt empanadat ja viini Kalliossa, Helsingissä'
+      : 'Mama’s Empanadas · Handmade Argentine empanadas & wine in Kallio, Helsinki';
+    store.set('mamas-lang', next);
+    renderPlanner();
+  }
+
+  document.querySelectorAll('[data-lang]').forEach((b) =>
+    b.addEventListener('click', () => applyLang(b.dataset.lang))
+  );
+
+  /* ---------- Vegan Mode ---------- */
+  const veganBtns = document.querySelectorAll('[data-vegan-toggle]');
+  function setVegan(on) {
+    root.dataset.vegan = on ? 'on' : 'off';
+    veganBtns.forEach((b) => b.setAttribute('aria-checked', String(on)));
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = '#E8781C';
+  }
+  veganBtns.forEach((b) =>
+    b.addEventListener('click', () => setVegan(root.dataset.vegan !== 'on'))
+  );
+
+  /* ---------- Header y barra flotante ---------- */
+  const header = document.getElementById('header');
+  const dock = document.getElementById('dock');
+  const hero = document.querySelector('.hero');
+
+  function onScroll() {
+    const past = hero.getBoundingClientRect().bottom < 120;
+    header.classList.toggle('is-scrolled', past);
+    dock.classList.toggle('is-visible', past);
+    dock.setAttribute('aria-hidden', String(!past));
+    dock.querySelectorAll('button, a').forEach((el) => (el.tabIndex = past ? 0 : -1));
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+
+  /* ---------- Planificador de catering ---------- */
+  const guests = document.getElementById('guests');
+  const guestsOut = document.getElementById('guestsOut');
+  const vInput = document.getElementById('veganGuests');
+  const resTotal = document.getElementById('resTotal');
+  const resVegan = document.getElementById('resVegan');
+
+  const occ = () => Number(document.querySelector('input[name="occ"]:checked').value);
+  const occLabel = () => document.querySelector('input[name="occ"]:checked + span').textContent.toLowerCase();
+
+  function calc() {
+    const g = Number(guests.value);
+    let v = Math.max(0, Math.min(g, Number(vInput.value) || 0));
+    const per = occ();
+    return { g, v, per, total: g * per, vegan: v * per };
+  }
+
+  function renderPlanner() {
+    const g = Number(guests.value);
+    vInput.max = g;
+    if (Number(vInput.value) > g) vInput.value = g;
+    const c = calc();
+    guestsOut.textContent = c.g;
+    resTotal.textContent = t('plan.total', { n: c.total });
+    resVegan.textContent = c.v > 0 ? t('plan.veg', { v: c.vegan }) : t('plan.novegan');
+  }
+
+  guests.addEventListener('input', renderPlanner);
+  vInput.addEventListener('input', renderPlanner);
+  document.querySelectorAll('input[name="occ"]').forEach((r) => r.addEventListener('change', renderPlanner));
+  document.getElementById('vMinus').addEventListener('click', () => { vInput.value = Math.max(0, Number(vInput.value) - 1); renderPlanner(); });
+  document.getElementById('vPlus').addEventListener('click', () => { vInput.value = Math.min(Number(guests.value), Number(vInput.value) + 1); renderPlanner(); });
+
+  const copyBtn = document.getElementById('copyReq');
+  copyBtn.addEventListener('click', async () => {
+    const c = calc();
+    const text = t('plan.req', {
+      g: c.g,
+      o: occLabel(),
+      n: c.total,
+      v: c.v > 0 ? t('plan.req.vegan', { v: c.vegan }) : ''
+    });
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (err) { /* nada */ }
+      ta.remove();
+    }
+    copyBtn.textContent = t('plan.copied');
+    setTimeout(() => (copyBtn.textContent = t('plan.copy')), 1800);
+  });
+
+  /* ---------- Inicio ---------- */
+  const saved = store.get('mamas-lang');
+  const guess = (navigator.language || 'en').toLowerCase().startsWith('fi') ? 'fi' : 'en';
+  applyLang(saved === 'fi' || saved === 'en' ? saved : guess);
+  onScroll();
+})();
