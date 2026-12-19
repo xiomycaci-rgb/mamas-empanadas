@@ -9,5 +9,6 @@ Sitio estático (HTML + CSS + JS), sin build. Vaasankatu 11, Kallio, Helsinki.
 ## Qué editar
 - Textos EN/FI: objeto `I18N` en `js/main.js`.
 - Colores: variables en `:root` de `css/styles.css`.
-- Imágenes: `assets/` (logo.png, wall.jpg, humita.png).
+- Hero «La pared de Mama»: recortes reales de la fotografía en `assets/hero/` (pared, foco, listones, clips, propietario). La coreografía (3 s) está en el bloque `HERO` de `css/styles.css`; respeta `prefers-reduced-motion`.
+- Imágenes: `assets/` (logo.png, empanadas .png).
 - Teléfono y dirección: `index.html` (busca `358451594995` y `Vaasankatu`).

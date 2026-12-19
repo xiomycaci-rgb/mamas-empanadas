@@ -9,11 +9,11 @@
       'nav.catering': 'Catering',
       'nav.visit': 'Visit',
       'vegan': 'Vegan Mode',
-      'hero.title': 'Mama’s Empanadas: handmade Argentine empanadas in Kallio, Helsinki',
-      'hero.sub': 'Empanadas & wine · family recipes, made by hand every day',
-      'hero.chip': 'Vaasankatu 11 · Kallio, Helsinki',
-      'hero.cta1': 'See the empanadas',
-      'hero.cta2': 'Find us',
+      'hero.title': 'Handmade Argentine Empanadas & Wine in Helsinki',
+      'hero.sub': 'Authentic family recipes baked fresh daily in Kallio — dine in at our cosy wine bar or order catering across Helsinki.',
+      'hero.cta1': 'Reserve a Table',
+      'hero.cta2': 'Catering & Boxes',
+      'hero.bubble': 'Freshly baked in Kallio!',
       'emp.title': 'The empanadas',
       'emp.lead': 'Four shapes, so you always know which one you’re holding.',
       'd1.desc': 'The house classic, folded by hand and sealed with a braided edge.',
@@ -64,11 +64,11 @@
       'nav.catering': 'Catering',
       'nav.visit': 'Käy meillä',
       'vegan': 'Vegaanitila',
-      'hero.title': 'Mama’s Empanadas: käsintehtyjä argentiinalaisia empanadoja Kalliossa, Helsingissä',
-      'hero.sub': 'Empanadas & wine · perhereseptejä, käsin tehtyinä joka päivä',
-      'hero.chip': 'Vaasankatu 11 · Kallio, Helsinki',
-      'hero.cta1': 'Katso empanadat',
-      'hero.cta2': 'Löydä meille',
+      'hero.title': 'Käsintehtyjä argentiinalaisia empanadoja ja viiniä Helsingissä',
+      'hero.sub': 'Aitoja perhereseptejä, leivottuna tuoreeksi joka päivä Kalliossa — nauti paikan päällä viinibaarissamme tai tilaa catering ympäri Helsinkiä.',
+      'hero.cta1': 'Varaa pöytä',
+      'hero.cta2': 'Catering ja boxit',
+      'hero.bubble': 'Vastaleivottua Kalliossa!',
       'emp.title': 'Empanadat',
       'emp.lead': 'Neljä muotoa, joten tiedät aina, mikä on kädessäsi.',
       'd1.desc': 'Talon klassikko, käsin taiteltu ja kiinni punotulla reunalla.',
@@ -118,6 +118,20 @@
   const root = document.documentElement;
   let lang = 'en';
 
+  /* ---------- Hero: la coreografía arranca cuando cargan las imágenes ---------- */
+  (function startHero() {
+    const heroEl = document.querySelector('.hero');
+    if (!heroEl) return;
+    let started = false;
+    const go = () => { if (!started) { started = true; heroEl.classList.add('is-play'); } };
+    const waits = [...heroEl.querySelectorAll('img')].map((img) =>
+      img.complete ? Promise.resolve() : new Promise((r) => { img.addEventListener('load', r, { once: true }); img.addEventListener('error', r, { once: true }); })
+    );
+    waits.push(new Promise((r) => { const w = new Image(); w.onload = w.onerror = r; w.src = 'assets/hero/wall.jpg'; }));
+    Promise.all(waits).then(go);
+    setTimeout(go, 2000); // nunca dejamos la página en penumbra
+  })();
+
   const t = (key, vars = {}) => {
     let s = (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
     for (const k in vars) s = s.replace('{' + k + '}', vars[k]);
@@ -141,8 +155,8 @@
       b.setAttribute('aria-pressed', String(b.dataset.lang === next));
     });
     document.title = next === 'fi'
-      ? 'Mama’s Empanadas · Käsintehdyt empanadat ja viini Kalliossa, Helsingissä'
-      : 'Mama’s Empanadas · Handmade Argentine empanadas & wine in Kallio, Helsinki';
+      ? 'Mama’s Empanadas · Käsintehdyt argentiinalaiset empanadat ja viini Helsingissä'
+      : 'Mama’s Empanadas · Handmade Argentine Empanadas & Wine in Helsinki';
     store.set('mamas-lang', next);
     renderPlanner();
   }
