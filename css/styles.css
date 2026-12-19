@@ -72,7 +72,7 @@ a { color: inherit; }
 .site-header.is-scrolled .brand { filter: none; }
 .brand img {
   display: block; height: clamp(40px, 5vw, 54px); width: auto;
-  animation: wallOn .4s 1.85s both;                   /* se ilumina con la habitación */
+  animation: wallOn .4s 1.4s both;                   /* se ilumina con la habitación */
 }
 .js:not(.is-lit) .brand img { animation-play-state: paused; }
 .site-header.is-scrolled {
@@ -134,17 +134,17 @@ a { color: inherit; }
     radial-gradient(ellipse 78% 74% at 50% 30%, transparent 36%, rgba(30, 8, 0, .36) 100%),
     url("../assets/hero/wall.jpg") center top / cover,
     #C85212;
-  animation: wallOn .4s 1.85s both;           /* penumbra brightness(.55) → clic de luz a 1.5 s */
+  animation: wallOn .4s 1.4s both;           /* penumbra brightness(.55) → clic de luz a 1.5 s */
 }
 .wall-glow {
   z-index: 0;
   position: absolute; left: 50%; top: 0; width: 170%; aspect-ratio: 1 / .86; pointer-events: none;
   transform: translate(-50%, -6%); transform-origin: 50% 8%; mix-blend-mode: screen;
   background: radial-gradient(ellipse at 50% 8%, rgba(255, 214, 130, .62) 0, rgba(255, 160, 60, .34) 9%, rgba(255, 128, 28, .14) 22%, transparent 46%);
-  animation: glowIn .5s 1.85s both;
+  animation: glowIn .5s 1.4s both;
 }
-/* SECUENCIA: 0.0–1.35 el logo se escribe a pluma sobre papel crema · 1.3 asoma Urito · 1.6–2.1 el telón sube
-   y revela el muro en penumbra · 1.5 cae el foco · 1.85 clic de luz y se revela el Hero */
+/* SECUENCIA (2.8 s): 0.0–1.4 el logo se escribe a pluma sobre papel crema · 1.2–1.9 asoma Urito · 1.0–1.9 detrás del telón cae el foco,
+   hace clic de luz y se asienta el Hero · 2.0–2.8 el telón se desvanece y sube suavemente */
 @keyframes wallOn {
   0%   { filter: brightness(.55); animation-timing-function: ease-out; }
   40%  { filter: brightness(.92); animation-timing-function: ease-out; }
@@ -156,24 +156,24 @@ a { color: inherit; }
 .lamp {
   position: absolute; z-index: 2; top: 0; left: 0; right: 0; margin-inline: auto;
   width: var(--lw); aspect-ratio: 180 / 380;
-  animation: lampDrop .35s 1.5s cubic-bezier(.34, 1.56, .64, 1) both;
+  animation: lampDrop .35s 1.0s cubic-bezier(.34, 1.56, .64, 1) both;
 }
 @keyframes lampDrop { from { transform: translateY(-125%); } }
 .lamp > * { position: absolute; display: block; max-width: none; }
 .lamp-cable {
   z-index: 1; left: 40%; width: 8.9%; top: 0; height: 23.8%;
   background: url("../assets/hero/cable.png") center top / 100% auto repeat-y;
-  animation: lampPart .35s 1.85s ease-out both;
+  animation: lampPart .35s 1.4s ease-out both;
 }
 .lamp-cable::before {                        /* el cable sigue hacia arriba mientras cae */
   content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 360px;
   background: url("../assets/hero/cable.png") center top / 100% auto repeat-y;
 }
 .lamp-shadow { z-index: 1; left: 0; top: 76.3%; width: 100%; height: auto; }
-.lamp-base { z-index: 2; left: 13.9%; top: 59.7%; width: 74.4%; height: auto; animation: lampPart .35s 1.85s ease-out both; }
+.lamp-base { z-index: 2; left: 13.9%; top: 59.7%; width: 74.4%; height: auto; animation: lampPart .35s 1.4s ease-out both; }
 @keyframes lampPart { from { filter: brightness(.34) saturate(.7); } }
 .lamp-bulb { z-index: 6; left: 7.8%; top: 22.9%; width: 78.9%; aspect-ratio: 142 / 151; }
-.lamp-bulb img { position: absolute; inset: 0; width: 100%; height: 100%; animation: bulbClick .35s 1.85s ease-out both; }
+.lamp-bulb img { position: absolute; inset: 0; width: 100%; height: 100%; animation: bulbClick .35s 1.4s ease-out both; }
 @keyframes bulbClick {
   0%   { filter: grayscale(1) brightness(.5) contrast(.9); }
   35%  { filter: brightness(1.5) saturate(1.2); }
@@ -182,13 +182,13 @@ a { color: inherit; }
 .lamp-bulb::after {                          /* brillo de cristal mientras está apagado */
   content: ''; position: absolute; inset: 0; border-radius: 50%; opacity: 0;
   background: radial-gradient(circle at 36% 30%, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 46%), radial-gradient(circle at 60% 70%, rgba(0, 0, 0, .25), transparent 60%);
-  animation: glassOff .2s 1.85s both;
+  animation: glassOff .2s 1.4s both;
 }
 @keyframes glassOff { from { opacity: 1; } }
 .lamp-halo {
   z-index: 7; left: -60%; top: -10%; width: 220%; aspect-ratio: 1; pointer-events: none; mix-blend-mode: screen;
   background: radial-gradient(circle, rgba(255, 236, 190, .7) 0, rgba(255, 190, 90, .38) 17%, rgba(255, 140, 40, .12) 33%, transparent 50%);
-  animation: haloClick .5s 1.85s both;
+  animation: haloClick .5s 1.4s both;
 }
 @keyframes haloClick {
   0%   { opacity: 0; transform: scale(.5); }
@@ -276,12 +276,12 @@ a { color: inherit; }
 
 @keyframes drawOn { from { stroke-dashoffset: 1; } }
 
-/* el contenido se revela al instante con el clic de luz (1.85 s) */
+/* el contenido se revela al instante con el clic de luz (1.4 s) */
 .rise { animation: rise .3s cubic-bezier(.2, .7, .2, 1) both; }
-.stamp-addr { animation-delay: 1.85s; }
-.hero-copy h1 { animation-delay: 1.88s; }
-.hero-sub { animation-delay: 1.91s; }
-.hero-actions { animation-delay: 1.94s; }
+.stamp-addr { animation-delay: 1.45s; }
+.hero-copy h1 { animation-delay: 1.48s; }
+.hero-sub { animation-delay: 1.51s; }
+.hero-actions { animation-delay: 1.54s; }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
 
 /* la secuencia espera a que carguen las imágenes del Hero */
@@ -289,10 +289,12 @@ a { color: inherit; }
 .js:not(.is-lit) .intro, .js:not(.is-lit) .intro * { animation-play-state: paused !important; }
 /* modo grabación (?reel=1) y reinicio con la tecla R */
 .is-reel .hero *, .is-reel .hero *::before, .is-reel .hero *::after, .is-reel .brand img,
+.is-skipped .hero *, .is-skipped .hero *::before, .is-skipped .hero *::after, .is-skipped .brand img,
 .anim-reset .hero *, .anim-reset .hero *::before, .anim-reset .hero *::after, .anim-reset .brand img,
 .anim-reset .intro, .anim-reset .intro * { animation: none !important; }
+.is-skipped .intro { animation: introSkip .3s ease both !important; }
 .is-reel .intro { display: none; }
-.is-reel .hero .sp, .anim-reset .hero .sp { opacity: 0; }
+.is-reel .hero .sp, .anim-reset .hero .sp, .is-skipped .hero .sp { opacity: 0; }
 
 /* ----- cartel de madera: sólo lo usa la sección del menú ----- */
 .rail {
@@ -352,13 +354,13 @@ a { color: inherit; }
 
 /* ===== APERTURA · Logo caligráfico + Urito ===== */
 .intro {
-  position: fixed; inset: 0; z-index: 100; pointer-events: none;
-  display: grid; place-content: center;
+  position: fixed; inset: 0 0 -60px 0; z-index: 100; pointer-events: none;
+  display: grid; place-content: center; padding-bottom: 60px;   /* se extiende 60 px por debajo para que no asome borde al subir */
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .18 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.14'/%3E%3C/svg%3E"), #FDEFD6;
-  box-shadow: 0 24px 48px -12px rgba(60, 20, 0, .45);
-  animation: introOut .5s 1.6s cubic-bezier(.76, 0, .24, 1) both;    /* el telón se levanta */
+  animation: introOut .85s 1.95s ease-in-out both;                   /* se desvanece y sube 40 px */
 }
-@keyframes introOut { to { transform: translateY(-100%); visibility: hidden; } }
+@keyframes introOut { to { opacity: 0; transform: translateY(-40px); visibility: hidden; } }
+@keyframes introSkip { to { opacity: 0; visibility: hidden; } }
 .intro-stage { position: relative; width: min(420px, 62vw); margin-bottom: 14%; }
 
 /* logotipo vectorial: la pluma (trazos con stroke-dashoffset dentro de una máscara) va descubriendo las letras */
@@ -368,7 +370,7 @@ a { color: inherit; }
 .pens { fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; }
 .pen { stroke-dasharray: 1 2; stroke-dashoffset: 0; animation: penDraw var(--dur) var(--dl) linear both; }
 @keyframes penDraw { from { stroke-dashoffset: 1; } }
-.lg-full { animation: inkSettle .15s 1.3s ease-out both; }   /* remata las puntas exactas del logotipo */
+.lg-full { animation: inkSettle .4s 1.35s ease-in-out both; }   /* remata las puntas exactas del logotipo */
 @keyframes inkSettle { from { opacity: 0; } }
 
 /* Urito se asoma por el borde izquierdo */
@@ -376,21 +378,30 @@ a { color: inherit; }
   position: absolute; left: -26%; bottom: -40%; width: 34%; height: auto; transform-origin: 30% 100%;
   --r: -6deg; transform: rotate(var(--r));
   filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 6px 8px rgba(60, 20, 0, .25));
-  animation: peek .5s 1.3s cubic-bezier(.34, 1.56, .64, 1) both;
+  animation: peek .7s 1.2s cubic-bezier(.22, .8, .3, 1) both;
 }
-@keyframes peek { from { opacity: 0; transform: translateX(-60%) rotate(-22deg); } 25% { opacity: 1; } }
+@keyframes peek { from { opacity: 0; transform: translateX(-24%) rotate(-12deg); } }
 .in-bubble {
   position: absolute; left: 12%; top: 112%; margin: 0; padding: .4em .9em .48em; border-radius: 16px;
   background: #E8372B; color: #FDEFD6; white-space: nowrap;
   font: 700 clamp(1.05rem, 3.4vw, 1.35rem)/1 var(--font-hand);
   transform-origin: 6% 0;
-  animation: bubbleIn .3s 1.45s cubic-bezier(.34, 1.56, .64, 1) both;
+  animation: bubbleIn .6s 1.3s ease-out both;
 }
 .in-bubble::before {
   content: ''; position: absolute; left: 14px; top: -7px; width: 14px; height: 14px; background: #E8372B;
   transform: rotate(45deg) skew(8deg, 8deg); border-radius: 2px;
 }
-@keyframes bubbleIn { from { opacity: 0; transform: scale(.4); } }
+@keyframes bubbleIn { from { opacity: 0; transform: translateY(6px) scale(.94); } }
+.intro-skip {
+  position: absolute; right: clamp(16px, 3vw, 32px); bottom: calc(60px + clamp(16px, 3vw, 28px)); z-index: 2;
+  pointer-events: auto; cursor: pointer; opacity: .75; transition: opacity .25s, background-color .25s;
+  padding: .55rem 1.05rem; border: 1.5px solid rgba(232, 55, 43, .45); border-radius: 999px;
+  background: rgba(253, 239, 214, .7); color: #E8372B; font: 700 .85rem/1 var(--font-ui); letter-spacing: .02em;
+}
+.intro-skip:hover, .intro-skip:focus-visible { opacity: 1; background: #FDEFD6; }
+.intro-skip:focus-visible { outline: 2px solid #E8372B; outline-offset: 3px; }
+
 /* ===== Secciones ===== */
 .section { padding: clamp(56px, 9vw, 120px) clamp(16px, 4vw, 40px); }
 .section--cream { background: var(--cream); }

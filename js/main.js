@@ -15,6 +15,7 @@
       'hero.cta2': 'Catering & Boxes',
       'hero.bubble': 'Handmade every day',
       'hero.stamp': 'Kallio · Freshly baked',
+      'intro.skip': 'Skip →',
       'emp.title': 'The empanadas',
       'emp.lead': 'Four shapes, so you always know which one you’re holding.',
       'd1.desc': 'The house classic, folded by hand and sealed with a braided edge.',
@@ -71,6 +72,7 @@
       'hero.cta2': 'Catering ja boxit',
       'hero.bubble': 'Käsintehtyä joka päivä',
       'hero.stamp': 'Kallio · Vastaleivottua',
+      'intro.skip': 'Ohita →',
       'emp.title': 'Empanadat',
       'emp.lead': 'Neljä muotoa, joten tiedät aina, mikä on kädessäsi.',
       'd1.desc': 'Talon klassikko, käsin taiteltu ja kiinni punotulla reunalla.',
@@ -160,12 +162,14 @@
   /* ---------- Modo grabación: ?reel=1 salta el encendido; la tecla R lo repite desde cero ---------- */
   (function reelMode() {
     const htmlEl = document.documentElement;
+    const skip = document.querySelector('.intro-skip');
+    if (skip) skip.addEventListener('click', () => htmlEl.classList.add('is-skipped'));   // salta la intro al instante
     document.addEventListener('keydown', (e) => {
       if (e.key.toLowerCase() !== 'r' || e.ctrlKey || e.metaKey || e.altKey) return;
       const el = e.target;
       if (el && (/^(input|textarea|select)$/i.test(el.tagName) || el.isContentEditable)) return;
       window.scrollTo(0, 0);
-      htmlEl.classList.remove('is-reel');
+      htmlEl.classList.remove('is-reel', 'is-skipped');
       htmlEl.classList.add('anim-reset');
       void htmlEl.offsetWidth;               // cancela las animaciones…
       htmlEl.classList.remove('anim-reset'); // …y se reinician desde 0.0 s
