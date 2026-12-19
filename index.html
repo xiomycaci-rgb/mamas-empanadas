@@ -21,6 +21,42 @@
 </head>
 <body>
 
+<!-- ============ APERTURA · El repulgue en vivo (0.0–0.95 s) + el muro se revela (0.95–1.8 s) ============ -->
+<div class="intro" aria-hidden="true">
+  <svg viewBox="0 0 400 290" focusable="false">
+    <g class="in-emp">
+      <path class="in-ink dr" pathLength="1" style="--dl:0s;--dur:.45s" d="M70 165A130 108 0 0 1 330 165"/>
+      <path class="in-ink dr" pathLength="1" style="--dl:.25s;--dur:.35s" d="M330 165Q200 192 70 165"/>
+      <path class="in-ink dr" pathLength="1" style="--dl:.12s;--dur:.45s;opacity:.7;stroke-width:2" d="M89 163A112 90 0 0 1 311 163"/>
+      <path class="in-ink dr" pathLength="1" style="--dl:0.120s;--dur:.14s" d="M69.0 165.0Q74.4 156.8 90.4 151.1"/>
+      <path class="in-ink dr" pathLength="1" style="--dl:0.146s;--dur:.14s" d="M70.6 147.9Q77.5 140.7 94.4 137.5"/>
+      <path class="in-ink dr" pathLength="1" style="--dl:0.173s;--dur:.14s" d="M75.4 131.3Q83.6 125.2 101.1 124.6"/>
+      <path class="in-ink dr" pathLength="1" style="--dl:0.199s;--dur:.14s" d="M83.3 115.5Q92.6 110.7 110.2 112.7"/>
+      <path class="in-ink dr" pathLength="1" style="--dl:0.225s;--dur:.14s" d="M94.0 100.9Q104.2 97.5 121.5 102.1"/>
+      <path class="in-ink dr" pathLength="1" style="--dl:0.252s;--dur:.14s" d="M107.4 87.9Q118.2 85.9 134.8 93.0"/>
+      <path class="in-ink dr" pathLength="1" style="--dl:0.278s;--dur:.14s" d="M123.0 76.8Q134.2 76.3 149.6 85.7"/>
+      <path class="in-ink dr" pathLength="1" style="--dl:0.304s;--dur:.14s" d="M140.5 67.9Q151.8 68.9 165.7 80.4"/>
+      <path class="in-ink dr" pathLength="1" style="--dl:0.331s;--dur:.14s" d="M159.5 61.3Q170.6 63.9 182.6 77.1"/>
+      <path class="in-ink dr" pathLength="1" style="--dl:0.357s;--dur:.14s" d="M179.5 57.3Q190.1 61.3 200.0 76.0"/>
+      <path class="in-ink dr" pathLength="1" style="--dl:0.383s;--dur:.14s" d="M200.0 56.0Q209.9 61.3 217.4 77.1"/>
+      <path class="in-ink dr" pathLength="1" style="--dl:0.409s;--dur:.14s" d="M220.5 57.3Q229.4 63.9 234.3 80.4"/>
+      <path class="in-ink dr" pathLength="1" style="--dl:0.436s;--dur:.14s" d="M240.5 61.3Q248.2 68.9 250.4 85.7"/>
+      <path class="in-ink dr" pathLength="1" style="--dl:0.462s;--dur:.14s" d="M259.5 67.9Q265.8 76.3 265.2 93.0"/>
+      <path class="in-ink dr" pathLength="1" style="--dl:0.488s;--dur:.14s" d="M277.0 76.8Q281.8 85.9 278.5 102.1"/>
+      <path class="in-ink dr" pathLength="1" style="--dl:0.515s;--dur:.14s" d="M292.6 87.9Q295.8 97.5 289.8 112.7"/>
+      <path class="in-ink dr" pathLength="1" style="--dl:0.541s;--dur:.14s" d="M306.0 100.9Q307.4 110.7 298.9 124.6"/>
+      <path class="in-ink dr" pathLength="1" style="--dl:0.567s;--dur:.14s" d="M316.7 115.5Q316.4 125.2 305.6 137.5"/>
+      <path class="in-ink dr" pathLength="1" style="--dl:0.594s;--dur:.14s" d="M324.6 131.3Q322.5 140.7 309.6 151.1"/>
+      <path class="in-ink dr" pathLength="1" style="--dl:0.620s;--dur:.14s" d="M329.4 147.9Q325.6 156.8 311.0 165.0"/>
+      <path class="in-ink dr" pathLength="1" style="--dl:.72s;--dur:.13s" d="M317 148C331 149 339 158 332 169"/>
+    </g>
+    <path class="in-ink dr in-sign" pathLength="1" style="--dl:.3s;--dur:.5s" d="M78 240C120 222 160 254 205 240S290 228 332 238"/>
+    <use class="in-spark" href="#spark" x="36" y="70" width="26" height="26" style="--sd:0.85s"/><use class="in-spark" href="#spark" x="338" y="52" width="22" height="22" style="--sd:0.88s"/><use class="in-spark" href="#spark" x="346" y="176" width="18" height="18" style="--sd:0.91s"/>
+  </svg>
+  <p class="intro-seal">Kallio · Handmade every day</p>
+</div>
+
+
 <!-- ============ HEADER ============ -->
 <header class="site-header" id="header">
   <a class="brand" href="#top" aria-label="Mama’s Empanadas — home">
@@ -49,7 +85,7 @@
   <div class="wall" aria-hidden="true"></div>
   <div class="wall-glow" aria-hidden="true"></div>
 
-  <!-- foco real: cae con rebote a 0.35 s y se enciende a 0.75 s -->
+  <!-- foco real: cae con rebote a 1.1 s y hace clic de luz a 1.5 s -->
   <div class="lamp" aria-hidden="true">
     <i class="lamp-cable"></i>
     <img class="lamp-shadow" src="assets/hero/lamp-shadow.png" alt="" width="180" height="90">
@@ -70,16 +106,16 @@
     </div>
 
     <div class="hero-art" id="heroArt">
-      <div class="fl fl--1" style="--d:.75s;--r:-8deg">
+      <div class="fl fl--1" style="--d:1.5s;--r:-8deg">
         <img class="emp pp" src="assets/tradicional.png" alt="Tradicional empanada" width="354" height="275"><svg class="sp" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#spark"/></svg><svg class="sp" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#spark"/></svg><svg class="sp" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#spark"/></svg>
       </div>
-      <div class="fl fl--2" style="--d:.8s;--r:7deg">
+      <div class="fl fl--2" style="--d:1.53s;--r:7deg">
         <img class="emp pp" src="assets/quatro-quesos.png" alt="Quatro Quesos empanada" width="371" height="266"><svg class="sp" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#spark"/></svg><svg class="sp" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#spark"/></svg><svg class="sp" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#spark"/></svg>
       </div>
-      <div class="fl fl--3" style="--d:.85s;--r:-3deg">
+      <div class="fl fl--3" style="--d:1.56s;--r:-3deg">
         <img class="emp pp" src="assets/verde.png" alt="Verde empanada" width="350" height="287"><svg class="sp" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#spark"/></svg><svg class="sp" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#spark"/></svg><svg class="sp" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#spark"/></svg>
       </div>
-      <div class="fl fl--4" style="--d:.9s;--r:-4deg">
+      <div class="fl fl--4" style="--d:1.6s;--r:-4deg">
         <figure class="sticker pp">
           <img class="sticker-photo" src="assets/hero/owner.png" alt="Urito, founder and owner of Mama’s Empanadas" width="557" height="620">
           <figcaption class="sticker-tag" data-i18n="hero.bubble">Handmade every day</figcaption>
@@ -88,15 +124,6 @@
     </div>
   </div>
 
-  <!-- micro-sello de firma: la empanada se dibuja y se rellena de color -->
-  <p class="seal">
-    <svg viewBox="0 0 60 34" aria-hidden="true" focusable="false">
-      <path class="se-fill" d="M4 30C4 13 16 4 30 4s26 9 26 26Z"/>
-      <path class="se-crimp" d="M10 27C10 17 19 10 30 10s20 7 20 17"/>
-      <path class="se-line" pathLength="1" d="M4 30C4 13 16 4 30 4s26 9 26 26Z"/>
-    </svg>
-    <span data-i18n="hero.stamp">Kallio · Freshly baked</span>
-  </p>
 </section>
 
 <!-- ============ EMPANADAS ============ -->

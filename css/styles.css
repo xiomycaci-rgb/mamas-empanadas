@@ -72,7 +72,7 @@ a { color: inherit; }
 .site-header.is-scrolled .brand { filter: none; }
 .brand img {
   display: block; height: clamp(40px, 5vw, 54px); width: auto;
-  animation: wallOn 1.4s ease-in-out both;          /* se ilumina con la habitación */
+  animation: wallOn .4s 1.5s both;                   /* se ilumina con la habitación */
 }
 .js:not(.is-lit) .brand img { animation-play-state: paused; }
 .site-header.is-scrolled {
@@ -134,51 +134,46 @@ a { color: inherit; }
     radial-gradient(ellipse 78% 74% at 50% 30%, transparent 36%, rgba(30, 8, 0, .36) 100%),
     url("../assets/hero/wall.jpg") center top / cover,
     #C85212;
-  animation: wallOn 1.4s both;               /* penumbra brightness(.5) → clic de luz a 0.75 s */
+  animation: wallOn .4s 1.5s both;           /* penumbra brightness(.55) → clic de luz a 1.5 s */
 }
 .wall-glow {
   z-index: 0;
   position: absolute; left: 50%; top: 0; width: 170%; aspect-ratio: 1 / .86; pointer-events: none;
   transform: translate(-50%, -6%); transform-origin: 50% 8%; mix-blend-mode: screen;
   background: radial-gradient(ellipse at 50% 8%, rgba(255, 214, 130, .62) 0, rgba(255, 160, 60, .34) 9%, rgba(255, 128, 28, .14) 22%, transparent 46%);
-  animation: glowIn 1.4s both;
+  animation: glowIn .5s 1.5s both;
 }
-/* ENCENDIDO EN 3 GOLPES (1.4 s)
-   1 · 0.00–0.35  pared en penumbra
-   2 · 0.35–0.75  cae el foco con rebote
-   3 · 0.75–1.40  clic de luz + sello + contenido */
+/* SECUENCIA (1.8 s): 0.00–0.95 papel crema + repulgue · 0.95–1.8 el papel sube y revela el muro en penumbra
+   · 1.10 cae el foco con rebote · 1.50 clic de luz y se revela el Hero */
 @keyframes wallOn {
-  0%, 53.5% { filter: brightness(.5); animation-timing-function: ease-out; }
-  60%       { filter: brightness(.92); animation-timing-function: ease-out; }
-  100%      { filter: brightness(1); }
+  0%   { filter: brightness(.55); animation-timing-function: ease-out; }
+  40%  { filter: brightness(.92); animation-timing-function: ease-out; }
+  100% { filter: brightness(1); }
 }
-@keyframes glowIn {
-  0%, 53.5% { opacity: 0; transform: translate(-50%, -6%) scale(.25); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
-  100%      { opacity: 1; transform: translate(-50%, -6%) scale(1); }
-}
+@keyframes glowIn { from { opacity: 0; transform: translate(-50%, -6%) scale(.25); animation-timing-function: cubic-bezier(.2, .7, .2, 1); } }
 
 /* foco real */
 .lamp {
   position: absolute; z-index: 2; top: 0; left: 0; right: 0; margin-inline: auto;
   width: var(--lw); aspect-ratio: 180 / 380;
-  animation: lampDrop .4s .35s cubic-bezier(.34, 1.56, .64, 1) both;
+  animation: lampDrop .4s 1.1s cubic-bezier(.34, 1.56, .64, 1) both;
 }
 @keyframes lampDrop { from { transform: translateY(-125%); } }
 .lamp > * { position: absolute; display: block; max-width: none; }
 .lamp-cable {
   z-index: 1; left: 40%; width: 8.9%; top: 0; height: 23.8%;
   background: url("../assets/hero/cable.png") center top / 100% auto repeat-y;
-  animation: lampPart .35s .75s ease-out both;
+  animation: lampPart .35s 1.5s ease-out both;
 }
 .lamp-cable::before {                        /* el cable sigue hacia arriba mientras cae */
   content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 360px;
   background: url("../assets/hero/cable.png") center top / 100% auto repeat-y;
 }
 .lamp-shadow { z-index: 1; left: 0; top: 76.3%; width: 100%; height: auto; }
-.lamp-base { z-index: 2; left: 13.9%; top: 59.7%; width: 74.4%; height: auto; animation: lampPart .35s .75s ease-out both; }
+.lamp-base { z-index: 2; left: 13.9%; top: 59.7%; width: 74.4%; height: auto; animation: lampPart .35s 1.5s ease-out both; }
 @keyframes lampPart { from { filter: brightness(.34) saturate(.7); } }
 .lamp-bulb { z-index: 6; left: 7.8%; top: 22.9%; width: 78.9%; aspect-ratio: 142 / 151; }
-.lamp-bulb img { position: absolute; inset: 0; width: 100%; height: 100%; animation: bulbClick .35s .75s ease-out both; }
+.lamp-bulb img { position: absolute; inset: 0; width: 100%; height: 100%; animation: bulbClick .35s 1.5s ease-out both; }
 @keyframes bulbClick {
   0%   { filter: grayscale(1) brightness(.5) contrast(.9); }
   35%  { filter: brightness(1.5) saturate(1.2); }
@@ -187,13 +182,13 @@ a { color: inherit; }
 .lamp-bulb::after {                          /* brillo de cristal mientras está apagado */
   content: ''; position: absolute; inset: 0; border-radius: 50%; opacity: 0;
   background: radial-gradient(circle at 36% 30%, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 46%), radial-gradient(circle at 60% 70%, rgba(0, 0, 0, .25), transparent 60%);
-  animation: glassOff .2s .75s both;
+  animation: glassOff .2s 1.5s both;
 }
 @keyframes glassOff { from { opacity: 1; } }
 .lamp-halo {
   z-index: 7; left: -60%; top: -10%; width: 220%; aspect-ratio: 1; pointer-events: none; mix-blend-mode: screen;
   background: radial-gradient(circle, rgba(255, 236, 190, .7) 0, rgba(255, 190, 90, .38) 17%, rgba(255, 140, 40, .12) 33%, transparent 50%);
-  animation: haloClick .5s .75s both;
+  animation: haloClick .5s 1.5s both;
 }
 @keyframes haloClick {
   0%   { opacity: 0; transform: scale(.5); }
@@ -240,7 +235,7 @@ a { color: inherit; }
 .pp {
   transform: rotate(var(--r));
   animation:
-    pop .42s cubic-bezier(.34, 1.56, .64, 1) var(--d) both,
+    pop .3s cubic-bezier(.34, 1.56, .64, 1) var(--d) both,
     bob 6s ease-in-out calc(var(--d) + 1s) infinite alternate;
 }
 @keyframes pop { from { opacity: 0; transform: translateY(36px) scale(.45) rotate(calc(var(--r) - 16deg)); } }
@@ -253,7 +248,7 @@ a { color: inherit; }
 .sp {
   position: absolute; left: var(--x); top: var(--y); width: 26px; height: 26px; opacity: 0; pointer-events: none;
   fill: none; stroke: var(--cream); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 32; stroke-dashoffset: 0;
-  animation: spark .45s calc(var(--d) + .1s) ease-out both;
+  animation: spark .3s calc(var(--d) + .05s) ease-out both;
 }
 .sp:nth-of-type(1) { --x: -4%; --y: 2%;  --dx: -26px; --dy: -22px; }
 .sp:nth-of-type(2) { --x: 90%; --y: -6%; --dx: 24px;  --dy: -26px; width: 20px; height: 20px; }
@@ -279,35 +274,24 @@ a { color: inherit; }
   font: 700 clamp(1rem, 1.7vw, 1.3rem)/1 var(--font-hand); box-shadow: 0 4px 10px rgba(60, 20, 0, .3);
 }
 
-/* micro-sello de firma */
-.seal {
-  position: relative; z-index: 3; align-self: center; margin: 4px 0 0;
-  display: inline-flex; align-items: center; gap: .55rem; padding: .3rem 1.1rem .3rem .6rem;
-  border: 1.5px solid var(--cream); border-radius: 999px; color: var(--cream);
-  font: 700 1.25rem/1 var(--font-hand); transform: rotate(-2deg);
-  animation: seal .35s .75s cubic-bezier(.34, 1.56, .64, 1) both;
-}
-@keyframes seal { from { opacity: 0; transform: rotate(-9deg) scale(1.5); } }
-.seal svg { width: 44px; height: 25px; overflow: visible; }
-.se-fill { fill: #F2B04A; animation: sealFill .4s 1s ease-out both; }
-.se-crimp { fill: none; stroke: #B8651B; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 1 3.2; animation: sealFill .4s 1s ease-out both; }
-.se-line { fill: none; stroke: var(--cream); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; animation: drawOn .4s .8s ease-in-out both; }
-@keyframes sealFill { from { opacity: 0; } }
 @keyframes drawOn { from { stroke-dashoffset: 1; } }
 
-/* el contenido se revela al instante con el clic de luz (0.75 s) */
+/* el contenido se revela al instante con el clic de luz (1.5 s) */
 .rise { animation: rise .3s cubic-bezier(.2, .7, .2, 1) both; }
-.stamp-addr { animation-delay: .75s; }
-.hero-copy h1 { animation-delay: .79s; }
-.hero-sub { animation-delay: .83s; }
-.hero-actions { animation-delay: .87s; }
+.stamp-addr { animation-delay: 1.5s; }
+.hero-copy h1 { animation-delay: 1.53s; }
+.hero-sub { animation-delay: 1.56s; }
+.hero-actions { animation-delay: 1.59s; }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
 
 /* la secuencia espera a que carguen las imágenes del Hero */
-.js .hero:not(.is-play) *, .js .hero:not(.is-play) *::before, .js .hero:not(.is-play) *::after { animation-play-state: paused !important; }
+.js .hero:not(.is-play) *, .js .hero:not(.is-play) *::before, .js .hero:not(.is-play) *::after,
+.js:not(.is-lit) .intro, .js:not(.is-lit) .intro * { animation-play-state: paused !important; }
 /* modo grabación (?reel=1) y reinicio con la tecla R */
 .is-reel .hero *, .is-reel .hero *::before, .is-reel .hero *::after, .is-reel .brand img,
-.anim-reset .hero *, .anim-reset .hero *::before, .anim-reset .hero *::after, .anim-reset .brand img { animation: none !important; }
+.anim-reset .hero *, .anim-reset .hero *::before, .anim-reset .hero *::after, .anim-reset .brand img,
+.anim-reset .intro, .anim-reset .intro * { animation: none !important; }
+.is-reel .intro { display: none; }
 .is-reel .hero .sp, .anim-reset .hero .sp { opacity: 0; }
 
 /* ----- cartel de madera: sólo lo usa la sección del menú ----- */
@@ -360,9 +344,44 @@ a { color: inherit; }
   .hero *, .hero *::before, .hero *::after { animation: none !important; }
   .brand img { animation: none !important; }
   .hero .sp { opacity: 0; }
+  .intro { display: none; }
   .fl { transition: none; }
   html { scroll-behavior: auto; }
 }
+
+
+/* ===== APERTURA · El repulgue en vivo ===== */
+.intro {
+  position: fixed; inset: 0; z-index: 100; pointer-events: none;
+  display: grid; place-content: center; justify-items: center; gap: .2rem;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .18 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.14'/%3E%3C/svg%3E"),
+    #FDEFD6;
+  box-shadow: 0 24px 48px -12px rgba(60, 20, 0, .45);
+  animation: introOut .85s .95s cubic-bezier(.76, 0, .24, 1) both;
+}
+@keyframes introOut { to { transform: translateY(-100%); visibility: hidden; } }
+.intro svg { width: min(460px, 82vw); height: auto; overflow: visible; }
+.in-ink { fill: none; stroke: #E8372B; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.dr { stroke-dasharray: 1; stroke-dashoffset: 0; animation: drawOn var(--dur, .3s) var(--dl, 0s) ease-in-out both; }
+.in-emp { transform-box: fill-box; transform-origin: 50% 85%; animation: inBounce .25s .85s ease-out both; }
+@keyframes inBounce { 50% { transform: scale(1.08); } }
+.in-spark {
+  fill: none; stroke: #E8372B; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 32;
+  transform-box: fill-box; transform-origin: 50% 50%;
+  animation: inSpark .4s var(--sd, .85s) ease-out both;
+}
+@keyframes inSpark {
+  0%   { opacity: 0; stroke-dashoffset: 32; transform: scale(.3); }
+  55%  { opacity: 1; stroke-dashoffset: 0; transform: scale(1.08); }
+  100% { opacity: 1; stroke-dashoffset: 0; transform: scale(1); }
+}
+.intro-seal {
+  margin: 0; padding: .35rem 1.1rem .4rem; border: 2px solid #E8372B; border-radius: 999px; color: #E8372B;
+  font: 700 clamp(1.15rem, 3.6vw, 1.45rem)/1 var(--font-hand); transform: rotate(-2deg);
+  animation: signReveal .4s .45s ease-out both;
+}
+@keyframes signReveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 
 /* ===== Secciones ===== */
 .section { padding: clamp(56px, 9vw, 120px) clamp(16px, 4vw, 40px); }
