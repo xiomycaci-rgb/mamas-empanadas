@@ -10,7 +10,7 @@
   <meta property="og:image" content="assets/logo.png">
   <meta name="theme-color" content="#C85212">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <script>document.documentElement.classList.add('js')</script>
+  <script>document.documentElement.classList.add('js');if(/[?&]reel=1(&|$)/.test(location.search))document.documentElement.classList.add('is-reel')</script>
   <link rel="preload" as="image" href="assets/hero/wall.jpg">
   <link rel="preload" as="image" href="assets/hero/bulb.png">
   <link rel="preload" as="image" href="assets/logo-nav.png">
@@ -41,13 +41,15 @@
 
 <main id="top">
 
-<!-- ============ HERO · LA PARED DE MAMA ============ -->
+<!-- ============ HERO · EL MURO ABIERTO ============ -->
 <section class="hero" aria-labelledby="hero-title">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="spark" viewBox="0 0 40 40"><path d="M20 4v32M4 20h32"/></symbol></svg>
+
   <!-- pared real (visible desde 0.0 s, en penumbra) y resplandor del foco -->
   <div class="wall" aria-hidden="true"></div>
   <div class="wall-glow" aria-hidden="true"></div>
 
-  <!-- foco real (recortes de la fotografía) -->
+  <!-- foco real: cae con rebote a 0.35 s y se enciende a 0.75 s -->
   <div class="lamp" aria-hidden="true">
     <i class="lamp-cable"></i>
     <img class="lamp-shadow" src="assets/hero/lamp-shadow.png" alt="" width="180" height="90">
@@ -56,81 +58,45 @@
     <span class="lamp-bulb"><img src="assets/hero/bulb.png" alt="" width="142" height="151"></span>
   </div>
 
-  <!-- cartel de bambú -->
-  <div class="banner">
-    <div class="rail rail--top" aria-hidden="true">
-      <img class="clip clip--l" src="assets/hero/clip-t0.png" alt="" width="56" height="39">
-      <img class="clip clip--r" src="assets/hero/clip-t1.png" alt="" width="56" height="39">
-    </div>
-
-    <div class="unroll">
-      <div class="paper">
-        <div class="paper-in">
-          <div class="copy">
-            <h1 id="hero-title" class="rise" data-i18n="hero.title">Handmade Argentine Empanadas &amp; Wine in Helsinki</h1>
-            <h2 class="hero-sub rise" data-i18n="hero.sub">Authentic family recipes baked fresh daily in Kallio — dine in at our cosy wine bar or order catering across Helsinki.</h2>
-            <div class="hero-actions rise">
-              <a class="btn btn--red" href="#visit" data-i18n="hero.cta1">Reserve a Table</a>
-              <a class="btn btn--redline" href="#catering" data-i18n="hero.cta2">Catering &amp; Boxes</a>
-            </div>
-          </div>
-
-          <figure class="plate" role="img" aria-label="Four freshly baked empanadas on a plate: Tradicional, Quatro Quesos, Verde and Humita Vegan">
-            <div class="plate-stage" aria-hidden="true">
-              <!-- plato a tinta y acuarela -->
-              <svg class="plate-art" viewBox="0 90 520 300" focusable="false">
-                <defs>
-                  <filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7"/></filter>
-                  <filter id="wash" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="16" result="d"/><feGaussianBlur in="d" stdDeviation="2.2"/></filter>
-                  <filter id="soft"><feGaussianBlur stdDeviation="7"/></filter>
-                  <radialGradient id="rimfill" cx="45%" cy="38%" r="75%"><stop offset="0" stop-color="#FFFEFA"/><stop offset=".7" stop-color="#F6EFE2"/><stop offset="1" stop-color="#E7D9C3"/></radialGradient>
-                  <radialGradient id="wellfill" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#F4F9FA"/><stop offset="1" stop-color="#D5E5EA"/></radialGradient>
-                </defs>
-                <ellipse class="p-shadow" cx="272" cy="270" rx="236" ry="112" fill="#5A2B10" opacity=".22" filter="url(#soft)"/>
-                <g class="p-fill" filter="url(#wob)">
-                  <ellipse cx="260" cy="238" rx="246" ry="132" fill="url(#rimfill)"/>
-                  <g filter="url(#wash)" opacity=".5">
-                    <ellipse cx="96" cy="196" rx="70" ry="30" fill="#6FB1C9"/>
-                    <ellipse cx="430" cy="300" rx="76" ry="26" fill="#6FB1C9"/>
-                    <ellipse cx="410" cy="172" rx="54" ry="20" fill="#E58A8E"/>
-                    <ellipse cx="140" cy="318" rx="58" ry="20" fill="#E58A8E"/>
-                  </g>
-                  <ellipse cx="260" cy="246" rx="188" ry="96" fill="url(#wellfill)"/>
-                  <g filter="url(#wash)" opacity=".4"><ellipse cx="290" cy="270" rx="120" ry="40" fill="#8CBFD0"/></g>
-                </g>
-                <g class="p-ink" fill="none" stroke="#2B1B17" stroke-linecap="round" filter="url(#wob)">
-                  <ellipse class="draw" pathLength="1" cx="260" cy="238" rx="246" ry="132" stroke-width="2.6"/>
-                  <ellipse class="draw d2" pathLength="1" cx="262" cy="240" rx="244" ry="130" stroke-width="1.1" opacity=".55" transform="rotate(-.8 260 238)"/>
-                  <ellipse class="draw" pathLength="1" cx="260" cy="246" rx="188" ry="96" stroke-width="1.8" opacity=".8"/>
-                  <ellipse cx="260" cy="242" rx="216" ry="114" stroke="#2E86A8" stroke-width="3" stroke-dasharray="1.5 11" opacity=".75"/>
-                  <path d="M120 340q28 22 70 30M150 352q24 16 56 22M360 372q34-6 62-26M384 360q22-8 40-22" stroke-width="1.4" opacity=".5"/>
-                </g>
-              </svg>
-
-              <!-- las 4 empanadas reales del cartel -->
-              <img class="emp emp--1" src="assets/tradicional.png" alt="" width="354" height="275">
-              <img class="emp emp--2" src="assets/quatro-quesos.png" alt="" width="371" height="266">
-              <img class="emp emp--3" src="assets/verde.png" alt="" width="350" height="287">
-              <img class="emp emp--4" src="assets/humita.png" alt="" width="389" height="255">
-
-              
-            </div>
-          </figure>
-        </div>
-
-        <!-- el propietario real, esquina inferior izquierda -->
-        <div class="owner">
-          <img class="owner-photo" src="assets/hero/owner.png" alt="Urito, founder and owner of Mama’s Empanadas" width="557" height="620">
-          <p class="owner-say" data-i18n="hero.bubble">Freshly baked in Kallio!</p>
-        </div>
+  <div class="hero-stage">
+    <div class="hero-copy">
+      <p class="stamp-addr rise">Vaasankatu 11 · Kallio, Helsinki</p>
+      <h1 id="hero-title" class="rise" data-i18n="hero.title">Handmade Argentine empanadas &amp; wine in Kallio</h1>
+      <p class="hero-sub rise" data-i18n="hero.sub">Family recipes, baked fresh daily. Dine in at our cosy wine bar or order catering across Helsinki.</p>
+      <div class="hero-actions rise">
+        <a class="btn btn--cream" href="#empanadas" data-i18n="hero.cta1">See the empanadas</a>
+        <a class="btn btn--outline-cream" href="#catering" data-i18n="hero.cta2">Catering &amp; Boxes</a>
       </div>
     </div>
 
-    <div class="rail rail--bottom" aria-hidden="true">
-      <img class="clip clip--l" src="assets/hero/clip-b0.png" alt="" width="57" height="39">
-      <img class="clip clip--r" src="assets/hero/clip-b1.png" alt="" width="58" height="36">
+    <div class="hero-art" id="heroArt">
+      <div class="fl fl--1" style="--d:.75s;--r:-8deg">
+        <img class="emp pp" src="assets/tradicional.png" alt="Tradicional empanada" width="354" height="275"><svg class="sp" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#spark"/></svg><svg class="sp" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#spark"/></svg><svg class="sp" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#spark"/></svg>
+      </div>
+      <div class="fl fl--2" style="--d:.8s;--r:7deg">
+        <img class="emp pp" src="assets/quatro-quesos.png" alt="Quatro Quesos empanada" width="371" height="266"><svg class="sp" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#spark"/></svg><svg class="sp" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#spark"/></svg><svg class="sp" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#spark"/></svg>
+      </div>
+      <div class="fl fl--3" style="--d:.85s;--r:-3deg">
+        <img class="emp pp" src="assets/verde.png" alt="Verde empanada" width="350" height="287"><svg class="sp" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#spark"/></svg><svg class="sp" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#spark"/></svg><svg class="sp" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#spark"/></svg>
+      </div>
+      <div class="fl fl--4" style="--d:.9s;--r:-4deg">
+        <figure class="sticker pp">
+          <img class="sticker-photo" src="assets/hero/owner.png" alt="Urito, founder and owner of Mama’s Empanadas" width="557" height="620">
+          <figcaption class="sticker-tag" data-i18n="hero.bubble">Handmade every day</figcaption>
+        </figure><svg class="sp" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#spark"/></svg><svg class="sp" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#spark"/></svg><svg class="sp" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#spark"/></svg>
+      </div>
     </div>
   </div>
+
+  <!-- micro-sello de firma: la empanada se dibuja y se rellena de color -->
+  <p class="seal">
+    <svg viewBox="0 0 60 34" aria-hidden="true" focusable="false">
+      <path class="se-fill" d="M4 30C4 13 16 4 30 4s26 9 26 26Z"/>
+      <path class="se-crimp" d="M10 27C10 17 19 10 30 10s20 7 20 17"/>
+      <path class="se-line" pathLength="1" d="M4 30C4 13 16 4 30 4s26 9 26 26Z"/>
+    </svg>
+    <span data-i18n="hero.stamp">Kallio · Freshly baked</span>
+  </p>
 </section>
 
 <!-- ============ EMPANADAS ============ -->

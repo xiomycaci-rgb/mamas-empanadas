@@ -9,11 +9,12 @@
       'nav.catering': 'Catering',
       'nav.visit': 'Visit',
       'vegan': 'Vegan Mode',
-      'hero.title': 'Handmade Argentine Empanadas & Wine in Helsinki',
-      'hero.sub': 'Authentic family recipes baked fresh daily in Kallio — dine in at our cosy wine bar or order catering across Helsinki.',
-      'hero.cta1': 'Reserve a Table',
+      'hero.title': 'Handmade Argentine empanadas & wine in Kallio',
+      'hero.sub': 'Family recipes, baked fresh daily. Dine in at our cosy wine bar or order catering across Helsinki.',
+      'hero.cta1': 'See the empanadas',
       'hero.cta2': 'Catering & Boxes',
-      'hero.bubble': 'Freshly baked in Kallio!',
+      'hero.bubble': 'Handmade every day',
+      'hero.stamp': 'Kallio · Freshly baked',
       'emp.title': 'The empanadas',
       'emp.lead': 'Four shapes, so you always know which one you’re holding.',
       'd1.desc': 'The house classic, folded by hand and sealed with a braided edge.',
@@ -64,11 +65,12 @@
       'nav.catering': 'Catering',
       'nav.visit': 'Käy meillä',
       'vegan': 'Vegaanitila',
-      'hero.title': 'Käsintehtyjä argentiinalaisia empanadoja ja viiniä Helsingissä',
-      'hero.sub': 'Aitoja perhereseptejä, leivottuna tuoreeksi joka päivä Kalliossa — nauti paikan päällä viinibaarissamme tai tilaa catering ympäri Helsinkiä.',
-      'hero.cta1': 'Varaa pöytä',
+      'hero.title': 'Käsintehtyjä argentiinalaisia empanadoja ja viiniä Kalliossa',
+      'hero.sub': 'Perhereseptejä, leivottuna tuoreeksi joka päivä. Nauti viinibaarissamme tai tilaa catering ympäri Helsinkiä.',
+      'hero.cta1': 'Katso empanadat',
       'hero.cta2': 'Catering ja boxit',
-      'hero.bubble': 'Vastaleivottua Kalliossa!',
+      'hero.bubble': 'Käsintehtyä joka päivä',
+      'hero.stamp': 'Kallio · Vastaleivottua',
       'emp.title': 'Empanadat',
       'emp.lead': 'Neljä muotoa, joten tiedät aina, mikä on kädessäsi.',
       'd1.desc': 'Talon klassikko, käsin taiteltu ja kiinni punotulla reunalla.',
@@ -129,7 +131,45 @@
     );
     waits.push(new Promise((r) => { const w = new Image(); w.onload = w.onerror = r; w.src = 'assets/hero/wall.jpg'; }));
     Promise.all(waits).then(go);
-    setTimeout(go, 2000); // nunca dejamos la página en penumbra
+    setTimeout(go, 1200); // nunca dejamos la página en penumbra
+  })();
+
+  /* ---------- Hero: parallax (ratón y scroll) ---------- */
+  (function heroMotion() {
+    const heroEl = document.querySelector('.hero');
+    if (!heroEl || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let mx = 0, my = 0, sy = 0, raf = 0;
+    const apply = () => {
+      raf = 0;
+      heroEl.style.setProperty('--mx', mx.toFixed(3));
+      heroEl.style.setProperty('--my', my.toFixed(3));
+      heroEl.style.setProperty('--sy', sy.toFixed(3));
+    };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(apply); };
+    heroEl.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      const r = heroEl.getBoundingClientRect();
+      mx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      my = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      queue();
+    });
+    heroEl.addEventListener('pointerleave', () => { mx = my = 0; queue(); });
+    window.addEventListener('scroll', () => { sy = Math.min(1, Math.max(0, window.scrollY / heroEl.offsetHeight)); queue(); }, { passive: true });
+  })();
+
+  /* ---------- Modo grabación: ?reel=1 salta el encendido; la tecla R lo repite desde cero ---------- */
+  (function reelMode() {
+    const htmlEl = document.documentElement;
+    document.addEventListener('keydown', (e) => {
+      if (e.key.toLowerCase() !== 'r' || e.ctrlKey || e.metaKey || e.altKey) return;
+      const el = e.target;
+      if (el && (/^(input|textarea|select)$/i.test(el.tagName) || el.isContentEditable)) return;
+      window.scrollTo(0, 0);
+      htmlEl.classList.remove('is-reel');
+      htmlEl.classList.add('anim-reset');
+      void htmlEl.offsetWidth;               // cancela las animaciones…
+      htmlEl.classList.remove('anim-reset'); // …y se reinician desde 0.0 s
+    });
   })();
 
   const t = (key, vars = {}) => {
