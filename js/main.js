@@ -122,6 +122,11 @@
   const root = document.documentElement;
   let lang = 'en';
 
+  /* ---------- Tiempos de la apertura (segundos) ----------
+     0–1.6 el neón se enciende · 1.6–2.5 zoom y fundido al local · el Hero se enciende justo al terminar (2.5 s) */
+  const INTRO = { neon: 1.6, fade: 0.9 };
+  root.style.setProperty('--t-lit', (INTRO.neon + INTRO.fade).toFixed(2) + 's');
+
   /* ---------- Hero: la coreografía arranca cuando cargan las imágenes ---------- */
   (function startHero() {
     const heroEl = document.querySelector('.hero');
@@ -132,6 +137,7 @@
       img.complete ? Promise.resolve() : new Promise((r) => { img.addEventListener('load', r, { once: true }); img.addEventListener('error', r, { once: true }); })
     );
     waits.push(new Promise((r) => { const w = new Image(); w.onload = w.onerror = r; w.src = 'assets/hero/wall.jpg'; }));
+    document.querySelectorAll('.intro-scene img').forEach((neon) => { if (!neon.complete) waits.push(new Promise((r) => { neon.addEventListener('load', r, { once: true }); neon.addEventListener('error', r, { once: true }); })); });
     Promise.all(waits).then(go);
     setTimeout(go, 1200); // nunca dejamos la página en penumbra
   })();
