@@ -239,7 +239,7 @@
   function onScroll() {
     glassFill();
     const past = hero.getBoundingClientRect().bottom < 120;
-    header.classList.toggle('is-scrolled', past);
+    header.classList.toggle('is-scrolled', window.scrollY > 12);   // fondo crema sólido en cuanto se hace scroll
     dock.classList.toggle('is-visible', past);
     dock.setAttribute('aria-hidden', String(!past));
     dock.querySelectorAll('button, a').forEach((el) => (el.tabIndex = past ? 0 : -1));

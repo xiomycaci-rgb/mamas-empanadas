@@ -80,20 +80,31 @@
     </div>
 
     <div class="hero-art" id="heroArt">
-      <div class="fl fl--1" style="--d:1.45s;--r:-8deg">
+      <!-- plato artesanal dibujado a tinta crema -->
+      <svg class="plate" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="plWob" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.3"/></filter>
+          <radialGradient id="plFill" cx="42%" cy="36%" r="75%"><stop offset="0" stop-color="#FFF6E4" stop-opacity=".95"/><stop offset=".7" stop-color="#FDEFD6" stop-opacity=".82"/><stop offset="1" stop-color="#EBCB9E" stop-opacity=".72"/></radialGradient>
+          <filter id="plBlur"><feGaussianBlur stdDeviation="1.6"/></filter>
+        </defs>
+        <ellipse class="pl-shadow" cx="52" cy="67" rx="48" ry="31" fill="#3A1000" opacity=".38" filter="url(#plBlur)"/>
+        <g filter="url(#plWob)" fill="none" stroke="#B58553" stroke-linecap="round">
+          <ellipse class="pl-body" cx="50" cy="58" rx="49" ry="36" fill="url(#plFill)" stroke="none"/>
+          <ellipse class="pl-line" pathLength="1" cx="50" cy="58" rx="49" ry="36" stroke-width=".5"/>
+          <ellipse class="pl-line pl-line--2" pathLength="1" cx="50.6" cy="58.8" rx="48.2" ry="35.2" stroke-width=".18" opacity=".6"/>
+          <ellipse class="pl-line" pathLength="1" cx="50" cy="60" rx="35.5" ry="25" stroke-width=".34" opacity=".95"/>
+          <ellipse cx="50" cy="58.5" rx="42.5" ry="30.5" stroke-width=".42" stroke-dasharray="0.01 1.5" opacity=".85"/>
+          <path class="pl-hatch" d="M20 84q8 6 18 8M26 88q7 4 14 6M74 91q10-3 18-12M80 93q8-3 13-9" stroke-width=".28" opacity=".65"/>
+        </g>
+      </svg>
+      <div class="fl fl--1" style="--d:2.25s;--r:-8deg">
         <img class="emp pp" src="assets/tradicional.png" alt="Tradicional empanada" width="354" height="275"><svg class="sp" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#spark"/></svg><svg class="sp" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#spark"/></svg><svg class="sp" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#spark"/></svg>
       </div>
-      <div class="fl fl--2" style="--d:1.48s;--r:7deg">
+      <div class="fl fl--2" style="--d:2.37s;--r:7deg">
         <img class="emp pp" src="assets/quatro-quesos.png" alt="Quatro Quesos empanada" width="371" height="266"><svg class="sp" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#spark"/></svg><svg class="sp" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#spark"/></svg><svg class="sp" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#spark"/></svg>
       </div>
-      <div class="fl fl--3" style="--d:1.51s;--r:-3deg">
+      <div class="fl fl--3" style="--d:2.49s;--r:-3deg">
         <img class="emp pp" src="assets/verde.png" alt="Verde empanada" width="350" height="287"><svg class="sp" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#spark"/></svg><svg class="sp" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#spark"/></svg><svg class="sp" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#spark"/></svg>
-      </div>
-      <div class="fl fl--4" style="--d:1.7s;--r:-4deg">
-        <figure class="sticker pp">
-          <img class="sticker-photo" src="assets/hero/owner.png" alt="Urito, founder and owner of Mama’s Empanadas" width="557" height="620">
-          <figcaption class="sticker-tag" data-i18n="hero.bubble">Handmade every day</figcaption>
-        </figure><svg class="sp" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#spark"/></svg><svg class="sp" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#spark"/></svg><svg class="sp" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#spark"/></svg>
       </div>
     </div>
   </div>
