@@ -123,7 +123,7 @@
     const heroEl = document.querySelector('.hero');
     if (!heroEl) return;
     let started = false;
-    const go = () => { if (!started) { started = true; heroEl.classList.add('is-play'); } };
+    const go = () => { if (!started) { started = true; heroEl.classList.add('is-play'); document.documentElement.classList.add('is-lit'); } };
     const waits = [...heroEl.querySelectorAll('img')].map((img) =>
       img.complete ? Promise.resolve() : new Promise((r) => { img.addEventListener('load', r, { once: true }); img.addEventListener('error', r, { once: true }); })
     );
@@ -256,6 +256,18 @@
     copyBtn.textContent = t('plan.copied');
     setTimeout(() => (copyBtn.textContent = t('plan.copy')), 1800);
   });
+
+  /* ---------- Menú: se despliega al llegar ---------- */
+  const menuHang = document.getElementById('menuHang');
+  if (menuHang) {
+    const open = () => menuHang.classList.add('is-in');
+    if (reduceMotion || !('IntersectionObserver' in window)) open();
+    else {
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { open(); io.disconnect(); } }, { rootMargin: '0px 0px -18% 0px' });
+      io.observe(menuHang);
+      setTimeout(open, 8000);
+    }
+  }
 
   /* ---------- Inicio ---------- */
   const saved = store.get('mamas-lang');

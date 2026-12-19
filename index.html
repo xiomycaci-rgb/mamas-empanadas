@@ -13,6 +13,7 @@
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preload" as="image" href="assets/hero/wall.jpg">
   <link rel="preload" as="image" href="assets/hero/bulb.png">
+  <link rel="preload" as="image" href="assets/logo-nav.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@500;600;700;800&family=Yellowtail&display=swap" rel="stylesheet">
@@ -22,10 +23,8 @@
 
 <!-- ============ HEADER ============ -->
 <header class="site-header" id="header">
-  <a class="logo logo--sm" href="#top" aria-label="Mama’s Empanadas">
-    <span class="logo-script">Mama’s</span>
-    <span class="logo-swoosh"></span>
-    <span class="logo-word">EMPANADAS</span>
+  <a class="brand" href="#top" aria-label="Mama’s Empanadas — home">
+    <img src="assets/logo-nav.png" alt="Mama’s Empanadas" width="418" height="186">
   </a>
   <nav class="nav" aria-label="Main">
     <a href="#empanadas" data-i18n="nav.empanadas">Empanadas</a>
@@ -44,9 +43,9 @@
 
 <!-- ============ HERO · LA PARED DE MAMA ============ -->
 <section class="hero" aria-labelledby="hero-title">
-  <!-- pared real, luz y penumbra -->
-  <div class="wall" aria-hidden="true"><div class="wall-glow"></div></div>
-  <div class="hero-dim" aria-hidden="true"></div>
+  <!-- pared real (visible desde 0.0 s, en penumbra) y resplandor del foco -->
+  <div class="wall" aria-hidden="true"></div>
+  <div class="wall-glow" aria-hidden="true"></div>
 
   <!-- foco real (recortes de la fotografía) -->
   <div class="lamp" aria-hidden="true">
@@ -68,11 +67,6 @@
       <div class="paper">
         <div class="paper-in">
           <div class="copy">
-            <span class="logo logo--xl hero-logo rise" aria-label="Mama’s Empanadas">
-              <span class="logo-script">Mama’s</span>
-              <span class="logo-swoosh"></span>
-              <span class="logo-word">EMPANADAS</span>
-            </span>
             <h1 id="hero-title" class="rise" data-i18n="hero.title">Handmade Argentine Empanadas &amp; Wine in Helsinki</h1>
             <h2 class="hero-sub rise" data-i18n="hero.sub">Authentic family recipes baked fresh daily in Kallio — dine in at our cosy wine bar or order catering across Helsinki.</h2>
             <div class="hero-actions rise">
@@ -81,10 +75,10 @@
             </div>
           </div>
 
-          <figure class="plate" role="img" aria-label="Four empanadas falling onto a plate: Tradicional, Quatro Quesos, Verde and Humita Vegan">
+          <figure class="plate" role="img" aria-label="Four freshly baked empanadas on a plate: Tradicional, Quatro Quesos, Verde and Humita Vegan">
             <div class="plate-stage" aria-hidden="true">
               <!-- plato a tinta y acuarela -->
-              <svg class="plate-art" viewBox="0 0 520 430" focusable="false">
+              <svg class="plate-art" viewBox="0 90 520 300" focusable="false">
                 <defs>
                   <filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7"/></filter>
                   <filter id="wash" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="16" result="d"/><feGaussianBlur in="d" stdDeviation="2.2"/></filter>
@@ -119,39 +113,14 @@
               <img class="emp emp--3" src="assets/verde.png" alt="" width="350" height="287">
               <img class="emp emp--4" src="assets/humita.png" alt="" width="389" height="255">
 
-              <!-- etiquetas y flechitas -->
-              <svg class="plate-labels" viewBox="0 0 520 430" focusable="false">
-                <defs>
-                  <marker id="ah-r" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 1.5L10 6L2 10.5" fill="none" stroke="#A8324A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
-                  <marker id="ah-b" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 1.5L10 6L2 10.5" fill="none" stroke="#2B86A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
-                </defs>
-                <g class="lab lab--1" fill="none" stroke="#A8324A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                  <text x="14" y="64" class="lab-t" fill="#A8324A" stroke="none">Tradicional</text>
-                  <path d="M168 78C176 100 160 118 134 130" marker-end="url(#ah-r)"/>
-                  <path d="M30 98v18M21 107h18M58 84v12M52 90h12" stroke-width="2"/>
-                </g>
-                <g class="lab lab--2" fill="none" stroke="#A8324A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                  <text x="506" y="52" class="lab-t" text-anchor="end" fill="#A8324A" stroke="none">Quatro Quesos</text>
-                  <path d="M300 62C292 88 316 104 352 114" marker-end="url(#ah-r)"/>
-                  <path d="M440 78q18-14 40-6" stroke-width="2"/>
-                </g>
-                <g class="lab lab--3" fill="none" stroke="#2B86A6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                  <text x="16" y="424" class="lab-t" fill="#2B86A6" stroke="none">Verde</text>
-                  <path d="M62 396C72 376 96 366 124 354" marker-end="url(#ah-b)"/>
-                </g>
-                <g class="lab lab--4" fill="none" stroke="#2B86A6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                  <text x="506" y="424" class="lab-t" text-anchor="end" fill="#2B86A6" stroke="none">Humita Vegan</text>
-                  <path d="M364 398C382 386 392 370 392 350" marker-end="url(#ah-b)"/>
-                  <path d="M474 322l8-14M490 326l12-10M484 342l14-4" stroke-width="2.4"/>
-                </g>
-              </svg>
+              
             </div>
           </figure>
         </div>
 
         <!-- el propietario real, esquina inferior izquierda -->
         <div class="owner">
-          <img src="assets/hero/owner.png" alt="The owner of Mama’s Empanadas, drawn in ink" width="498" height="372">
+          <img class="owner-photo" src="assets/hero/owner.png" alt="Urito, founder and owner of Mama’s Empanadas" width="557" height="620">
           <p class="owner-say" data-i18n="hero.bubble">Freshly baked in Kallio!</p>
         </div>
       </div>
@@ -165,8 +134,13 @@
 </section>
 
 <!-- ============ EMPANADAS ============ -->
-<section class="section section--cream" id="empanadas" aria-labelledby="emp-title">
-  <div class="menu-sheet">
+<section class="section section--menu" id="empanadas" aria-labelledby="emp-title">
+  <div class="menu-hang" id="menuHang">
+    <div class="rail rail--top" aria-hidden="true">
+      <img class="clip clip--l" src="assets/hero/clip-t0.png" alt="" width="56" height="39" loading="lazy">
+      <img class="clip clip--r" src="assets/hero/clip-t1.png" alt="" width="56" height="39" loading="lazy">
+    </div>
+    <div class="unroll"><div class="menu-sheet"><div class="menu-in">
     <div class="menu-head">
       <div>
         <h2 id="emp-title" data-i18n="emp.title">The empanadas</h2>
@@ -238,6 +212,11 @@
         <li><div class="row"><span class="n">Alfajor</span><span class="dots"></span><span class="p">5 €</span></div><p data-i18n="s3.desc">Argentine cookie filled with sweet and creamy dulce de leche.</p></li>
         <li><div class="row"><span class="n">Alfajor de Chocolate</span><span class="dots"></span><span class="p">5 €</span></div><p data-i18n="s4.desc">Argentine chocolate cookie filled with sweet and creamy dulce de leche, covered with chocolate.</p></li>
       </ul>
+    </div>
+    </div></div></div>
+    <div class="rail rail--bottom" aria-hidden="true">
+      <img class="clip clip--l" src="assets/hero/clip-b0.png" alt="" width="57" height="39" loading="lazy">
+      <img class="clip clip--r" src="assets/hero/clip-b1.png" alt="" width="58" height="36" loading="lazy">
     </div>
   </div>
 </section>
