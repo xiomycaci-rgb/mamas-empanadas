@@ -63,7 +63,7 @@ a { color: inherit; }
   padding: .7rem clamp(16px, 4vw, 40px);
   color: var(--cream);
   transition: background-color .35s, color .35s, box-shadow .35s;
-  animation: hdrIn .7s var(--t-lit) ease-in-out both;       /* la barra aparece cuando se enciende la habitación */
+  animation: hdrIn .9s var(--t-lit) ease-in-out both;       /* la barra aparece cuando se enciende la habitación */
 }
 @keyframes hdrIn { from { opacity: 0; } }
 .brand {
@@ -74,7 +74,7 @@ a { color: inherit; }
 .site-header.is-scrolled .brand { filter: none; }
 .brand img {
   display: block; height: clamp(40px, 5vw, 54px); width: auto;
-  animation: wallOn .7s var(--t-lit) ease-in-out both;        /* se ilumina con la habitación */
+  animation: wallOn .9s var(--t-lit) ease-in-out both;        /* se ilumina con la habitación */
 }
 .js:not(.is-lit) .brand img { animation-play-state: paused; }
 .site-header.is-scrolled {
@@ -136,18 +136,20 @@ a { color: inherit; }
     radial-gradient(ellipse 78% 74% at 50% 30%, transparent 36%, rgba(30, 8, 0, .36) 100%),
     url("../assets/hero/wall.jpg") center top / cover,
     #C85212;
-  animation: wallOn .7s var(--t-lit) ease-in-out both;   /* penumbra brightness(.65) → luz plena de 2.0 a 2.8 s */
+  animation: wallRoom 1.3s calc(var(--t-lit) - .4s) ease-in-out both;   /* penumbra brightness(.65) → luz plena de 2.0 a 2.8 s */
 }
 .wall-glow {
   z-index: 0;
   position: absolute; left: 50%; top: 0; width: 170%; aspect-ratio: 1 / .86; pointer-events: none;
   transform: translate(-50%, -6%); transform-origin: 50% 8%; mix-blend-mode: screen;
   background: radial-gradient(ellipse at 50% 8%, rgba(255, 214, 130, .62) 0, rgba(255, 160, 60, .34) 9%, rgba(255, 128, 28, .14) 22%, transparent 46%);
-  animation: glowIn .7s var(--t-lit) ease-out both;
+  animation: glowIn .9s var(--t-lit) ease-out both;
 }
 /* SECUENCIA (2.8 s): 0.0–1.4 el logo se escribe a pluma sobre papel crema · 1.2–1.9 asoma Urito · 1.0–1.9 detrás del telón cae el foco,
    hace clic de luz y se asienta el Hero · 2.0–2.8 el telón se desvanece y sube suavemente */
 @keyframes wallOn { from { filter: brightness(.16) contrast(1.15); } to { filter: brightness(1) contrast(1); } }
+/* la pared: noche (.16) → penumbra cálida (.42) mientras se apaga el neón (1.7–2.1 s) → luz plena con la lámpara (2.1–3.0 s) */
+@keyframes wallRoom { 0% { filter: brightness(.16) contrast(1.15); } 30.77% { filter: brightness(.42) contrast(1.05); } 100% { filter: brightness(1) contrast(1); } }
 @keyframes glowIn { from { opacity: 0; transform: translate(-50%, -6%) scale(.25); } }
 
 /* foco real */
@@ -161,28 +163,28 @@ a { color: inherit; }
 .lamp-cable {
   z-index: 1; left: 40%; width: 8.9%; top: 0; height: 23.8%;
   background: url("../assets/hero/cable.png") center top / 100% auto repeat-y;
-  animation: lampPart .7s var(--t-lit) ease-in-out both;
+  animation: lampPart .9s var(--t-lit) ease-in-out both;
 }
 .lamp-cable::before {                        /* el cable sigue hacia arriba mientras cae */
   content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 360px;
   background: url("../assets/hero/cable.png") center top / 100% auto repeat-y;
 }
 .lamp-shadow { z-index: 1; left: 0; top: 76.3%; width: 100%; height: auto; }
-.lamp-base { z-index: 2; left: 13.9%; top: 59.7%; width: 74.4%; height: auto; animation: lampPart .7s var(--t-lit) ease-in-out both; }
+.lamp-base { z-index: 2; left: 13.9%; top: 59.7%; width: 74.4%; height: auto; animation: lampPart .9s var(--t-lit) ease-in-out both; }
 @keyframes lampPart { from { filter: brightness(.34) saturate(.7); } }
 .lamp-bulb { z-index: 6; left: 7.8%; top: 22.9%; width: 78.9%; aspect-ratio: 142 / 151; }
-.lamp-bulb img { position: absolute; inset: 0; width: 100%; height: 100%; animation: bulbOn .7s var(--t-lit) ease-in-out both; }
+.lamp-bulb img { position: absolute; inset: 0; width: 100%; height: 100%; animation: bulbOn .9s var(--t-lit) ease-in-out both; }
 @keyframes bulbOn { from { filter: grayscale(1) brightness(.5) contrast(.9); } to { filter: none; } }   /* encendido suave, sin destellos */
 .lamp-bulb::after {                          /* brillo de cristal mientras está apagado */
   content: ''; position: absolute; inset: 0; border-radius: 50%; opacity: 0;
   background: radial-gradient(circle at 36% 30%, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 46%), radial-gradient(circle at 60% 70%, rgba(0, 0, 0, .25), transparent 60%);
-  animation: glassOff .7s var(--t-lit) ease-in-out both;
+  animation: glassOff .9s var(--t-lit) ease-in-out both;
 }
 @keyframes glassOff { from { opacity: 1; } to { opacity: 0; } }
 .lamp-halo {
   z-index: 7; left: -60%; top: -10%; width: 220%; aspect-ratio: 1; pointer-events: none; mix-blend-mode: screen;
   background: radial-gradient(circle, rgba(255, 236, 190, .7) 0, rgba(255, 190, 90, .38) 17%, rgba(255, 140, 40, .12) 33%, transparent 50%);
-  animation: haloOn .7s var(--t-lit) ease-out both;
+  animation: haloOn .9s var(--t-lit) ease-out both;
 }
 @keyframes haloOn { from { opacity: 0; transform: scale(.45); } to { opacity: 1; transform: scale(1); } }
 
@@ -352,37 +354,54 @@ a { color: inherit; }
 }
 
 
-/* ===== APERTURA · tubo de neón «Mama's EMPANADAS & WINE» sobre la misma pared del Hero en penumbra (0–2.4 s) =====
-   0.0–1.7 s  el tubo (gris vidrio) se llena de luz roja trazo a trazo · 1.7–2.4 s el neón y Skip se desvanecen
-   mientras la pared real pasa de brightness(.16) a su naranja iluminado (ver .wall / wallOn) */
-:root { --t-lit: 1.7s; }                              /* instante en que se enciende la habitación (lo fija js/main.js) */
+/* ===== APERTURA · logotipo oficial como tubo de neón sobre la pared real en penumbra =====
+   0.0 s tubo de cristal apagado · 0.2–1.4 s la luz roja llena el logo de izquierda a derecha · 1.4–1.7 s micro-parpadeo + sello
+   1.7–2.1 s el neón y Skip se desvanecen (queda la pared en penumbra cálida, brightness .42)
+   2.1–3.0 s se enciende la lámpara y la pared sube a luz plena, revelando H1, botones y empanadas */
+:root { --t-lit: 2.1s; }                              /* instante en que se enciende la lámpara (lo fija js/main.js) */
 .intro {
   position: fixed; inset: 0; z-index: 100; pointer-events: none; overflow: hidden;
-  animation: introGone .01s 2.4s forwards;            /* sin fondo propio: debajo está la pared real del Hero, en penumbra */
+  background-color: #140705;                          /* noche desde el milisegundo 0.0: nunca se ve la pared naranja ni marrón */
+  animation: introClear .4s 1.7s ease-in-out both, introGone .01s 2.1s forwards;
 }
+@keyframes introClear { to { background-color: rgba(20, 7, 5, 0); } }
 @keyframes introGone { to { visibility: hidden; } }
 @keyframes introSkip { to { opacity: 0; visibility: hidden; } }
-.intro-scene { position: absolute; inset: 0; animation: introOut .7s 1.7s ease-in-out both; }
+.intro-scene { position: absolute; inset: 0; animation: introOut .4s 1.7s ease-in-out both; }
 @keyframes introOut { from { opacity: 1; } to { opacity: 0; } }
-.neon {
+.logo-neon {
   position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%);
-  width: min(560px, 88vw); height: auto; overflow: visible; display: block;
+  width: min(640px, 88vw); aspect-ratio: 418 / 186;
 }
-.nt { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.nt-off { stroke: rgba(255, 255, 255, .15); stroke-width: 4.2; }          /* tubo apagado: gris vidrio */
-.nt-lit { stroke: #FF2E22; stroke-width: 3.6; filter: drop-shadow(0 0 2px rgba(255, 46, 34, .9)) drop-shadow(0 0 7px rgba(255, 46, 34, .42)); }
-.nt-core { stroke: #FFA8A3; stroke-width: 1.4; }
-.nt .pen { stroke-dasharray: 1 2; stroke-dashoffset: 1; animation: penOn var(--dur) var(--dl) linear forwards; }
-@keyframes penOn { to { stroke-dashoffset: 0; } }
-.nt-sub { animation: subOn .24s 1.15s linear both; }                       /* EMPANADAS & WINE: micro-parpadeo de 0.06 s */
-@keyframes subOn { 0% { opacity: 0; } 25% { opacity: 1; } 50% { opacity: .15; } 75% { opacity: 1; } 100% { opacity: 1; } }
-.nt-off .nt-sub, .nt-off path { animation: none; }
+.logo-neon .ln, .ln-flick, .ln-g { position: absolute; inset: 0; display: block; }
+.ln {
+  -webkit-mask-image: url("../assets/logo-nav.png"); mask-image: url("../assets/logo-nav.png");
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+}
+.ln-off { background: rgba(255, 255, 255, .16); }                          /* tubo de cristal apagado: la silueta exacta del logo */
+/* luz: máscara diagonal de izquierda a derecha, intersectada con la silueta del logo */
+.ln-lit, .ln-core {
+  -webkit-mask-image: url("../assets/logo-nav.png"), linear-gradient(103deg, #000 0, #000 45%, transparent 55%, transparent 100%);
+          mask-image: url("../assets/logo-nav.png"), linear-gradient(103deg, #000 0, #000 45%, transparent 55%, transparent 100%);
+  -webkit-mask-size: 100% 100%, 300% 100%; mask-size: 100% 100%, 300% 100%;
+  -webkit-mask-position: 0 0, 100% 0; mask-position: 0 0, 100% 0;
+  -webkit-mask-repeat: no-repeat, no-repeat; mask-repeat: no-repeat, no-repeat;
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+  animation: lightRun 1.2s .2s cubic-bezier(.45, .1, .55, .9) both;
+}
+.ln-lit { background: #FF2E22; }
+.ln-g-lit { filter: drop-shadow(0 0 2px rgba(255, 46, 34, .85)) drop-shadow(0 0 8px rgba(255, 46, 34, .4)); }   /* el filtro va fuera: se aplica después de la máscara */
+.ln-core { background: #FFA8A3; }
+.ln-g-core { filter: url(#erodeL); }                    /* núcleo claro, más fino que el tubo */
+@keyframes lightRun { from { -webkit-mask-position: 0 0, 100% 0; mask-position: 0 0, 100% 0; } to { -webkit-mask-position: 0 0, 0 0; mask-position: 0 0, 0 0; } }
+.ln-flick { animation: flick .3s 1.4s linear both; }                       /* micro-parpadeo de estabilización */
+@keyframes flick { 0% { opacity: 1; } 20% { opacity: .55; } 40% { opacity: 1; } 60% { opacity: .8; } 100% { opacity: 1; } }
 .intro-stamp {
-  position: absolute; left: 0; right: 0; top: calc(46% + min(560px, 88vw) * .27 + 14px); margin: 0 auto; width: max-content; max-width: calc(100% - 32px);
+  position: absolute; left: 0; right: 0; top: calc(46% + min(640px, 88vw) * .2 + 22px); margin: 0 auto; width: max-content; max-width: calc(100% - 32px);
   padding: .5rem .85rem; border: 1px solid rgba(253, 239, 214, .45); border-radius: 6px;
   color: #FDEFD6; text-shadow: 0 1px 8px rgba(0, 0, 0, .6);
   font: 800 .7rem/1 var(--font-ui); letter-spacing: .16em; text-transform: uppercase; text-align: center;
-  animation: stampIn .45s 1.3s ease-out both;
+  animation: stampIn .35s 1.45s ease-out both;
 }
 @keyframes stampIn { from { opacity: 0; transform: translateY(6px); } }
 .intro-skip {
@@ -390,12 +409,12 @@ a { color: inherit; }
   pointer-events: auto; cursor: pointer; opacity: .75; transition: opacity .25s, background-color .25s;
   padding: .55rem 1.05rem; border: 1.5px solid rgba(255, 168, 163, .35); border-radius: 999px;
   background: rgba(13, 6, 5, .35); color: #FDEFD6; font: 700 .85rem/1 var(--font-ui); letter-spacing: .02em;
-  animation: skipHide .7s 1.7s ease-in-out both;        /* opacity 1 → 0 en 0.7 s junto al neón */
+  animation: skipHide .4s 1.7s ease-in-out both;
 }
 @keyframes skipHide { from { opacity: .75; } to { opacity: 0; visibility: hidden; } }
 .intro-skip:hover, .intro-skip:focus-visible { opacity: 1; background: rgba(13, 6, 5, .6); }
 .intro-skip:focus-visible { outline: 2px solid #FF2E22; outline-offset: 3px; }
-@media (max-width: 600px) { .intro-stamp { font-size: .62rem; letter-spacing: .12em; } }
+@media (max-width: 640px) { .ln-g-core { filter: url(#erodeS); } .intro-stamp { font-size: .62rem; letter-spacing: .12em; } }
 
 /* ===== Secciones ===== */
 .section { padding: clamp(56px, 9vw, 120px) clamp(16px, 4vw, 40px); }

@@ -124,8 +124,8 @@
 
   /* ---------- Tiempos de la apertura (segundos) ----------
      0–1.7 el neón chisporrotea y queda encendido · 1.7–2.4 se disuelve sobre el Hero · el Hero se enciende justo al terminar (2.4 s) ---------- */
-  const INTRO = { neon: 1.7, fade: 0.7 };
-  root.style.setProperty('--t-lit', INTRO.neon.toFixed(2) + 's');
+  const INTRO = { neon: 1.7, fade: 0.4 };
+  root.style.setProperty('--t-lit', (INTRO.neon + INTRO.fade).toFixed(2) + 's');
 
   /* ---------- Hero: la coreografía arranca cuando cargan las imágenes ---------- */
   (function startHero() {
