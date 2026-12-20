@@ -125,7 +125,7 @@
   /* ---------- Tiempos de la apertura (segundos) ----------
      0–1.7 el neón chisporrotea y queda encendido · 1.7–2.4 se disuelve sobre el Hero · el Hero se enciende justo al terminar (2.4 s) ---------- */
   const INTRO = { neon: 1.7, fade: 0.7 };
-  root.style.setProperty('--t-lit', (INTRO.neon + INTRO.fade).toFixed(2) + 's');
+  root.style.setProperty('--t-lit', INTRO.neon.toFixed(2) + 's');
 
   /* ---------- Hero: la coreografía arranca cuando cargan las imágenes ---------- */
   (function startHero() {
@@ -137,7 +137,6 @@
       img.complete ? Promise.resolve() : new Promise((r) => { img.addEventListener('load', r, { once: true }); img.addEventListener('error', r, { once: true }); })
     );
     waits.push(new Promise((r) => { const w = new Image(); w.onload = w.onerror = r; w.src = 'assets/hero/wall.jpg'; }));
-    document.querySelectorAll('.intro-scene img').forEach((neon) => { if (!neon.complete) waits.push(new Promise((r) => { neon.addEventListener('load', r, { once: true }); neon.addEventListener('error', r, { once: true }); })); });
     Promise.all(waits).then(go);
     setTimeout(go, 1200); // nunca dejamos la página en penumbra
   })();
