@@ -353,37 +353,71 @@ a { color: inherit; }
 :root { --t-lit: 2.4s; }                              /* instante en que se enciende el Hero (lo fija js/main.js) */
 .intro {
   position: fixed; inset: 0; z-index: 100; pointer-events: none; overflow: hidden;
-  animation: introGone .01s 2.4s forwards;            /* sin fondo: el Hero naranja ya está debajo */
+  animation: introGone .01s 2.4s forwards;            /* sin fondo propio: el Hero naranja ya está debajo */
 }
 @keyframes introGone { to { visibility: hidden; } }
 @keyframes introSkip { to { opacity: 0; visibility: hidden; } }
 .intro-scene {
   position: absolute; inset: 0; isolation: isolate; transform-origin: 50% 50%;
+  background-color: #0d0605;                          /* noche desde el milisegundo 0.0: nunca se ve la pared marrón */
   animation: introIn .7s 1.7s ease-in-out both;       /* 1.7–2.4 s: se disuelve directo sobre el Hero */
 }
 @keyframes introIn { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(1.06); } }
-.intro-scene img { position: absolute; inset: 0; display: block; width: 100vw; height: 100vh; object-fit: cover; max-width: none; }
-@supports (height: 100dvh) { .intro-scene img { height: 100dvh; } }
+/* marco con la proporción exacta de la foto (956×640) y cobertura total: así las máscaras verticales caen siempre sobre el letrero */
+.neon-frame {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: max(100vw, calc(100vh * 1.49375)); height: max(100vh, calc(100vw / 1.49375));
+}
+@supports (height: 100dvh) { .neon-frame { width: max(100vw, calc(100dvh * 1.49375)); height: max(100dvh, calc(100vw / 1.49375)); } }
+.neon-frame img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; }
 /* capa de fondo: el letrero apagado en la ventana de noche */
 .intro-photo { filter: brightness(.28) grayscale(.4); }
-/* capa superior: la foto original, sin filtros; sólo cambia su opacidad (chisporroteo de neón real) */
-.intro-lit { opacity: 0; animation: neonSputter 1.7s linear both; }
-@keyframes neonSputter {
-  0%, 17.6% { opacity: 0; }      /* 0.00–0.30 s apagado */
-  20.6%     { opacity: .9; }     /* 0.35 s primer chispazo */
-  24.7%     { opacity: .15; }    /* 0.42 s se apaga un instante */
-  30.6%     { opacity: 1; }      /* 0.52 s enciende */
-  35.3%     { opacity: .35; }    /* 0.60 s segundo micro-parpadeo */
-  41.2%, 100% { opacity: 1; }    /* 0.70–1.70 s encendido limpio */
+/* capas superiores: la foto original, sin filtros; sólo cambia su opacidad (chisporroteo de neón real) y una máscara vertical suave elige la zona */
+.intro-lit { opacity: 0; }
+.intro-lit--a {                                        /* «Mama's» y su trazo: 0.10–0.70 s */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 57%, transparent 62%);
+          mask-image: linear-gradient(to bottom, #000 0, #000 57%, transparent 62%);
+  animation: sputterA .6s .1s linear both;
 }
+.intro-lit--b {                                        /* «EMPANADAS & WINE»: 0.65–1.10 s */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 58.5%, #000 61.2%, #000 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, transparent 58.5%, #000 61.2%, #000 100%);
+  animation: sputterB .45s .65s linear both;
+}
+/* remate: la foto original completa, sin máscara, deja el resultado final idéntico al original */
+.intro-lit--c { animation: settle .3s 1.1s ease-in-out both; }
+@keyframes settle { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sputterA { 0% { opacity: 0; } 20% { opacity: .9; } 35% { opacity: .15; } 55% { opacity: 1; } 75% { opacity: .4; } 100% { opacity: 1; } }
+@keyframes sputterB { 0% { opacity: 0; } 25% { opacity: .85; } 45% { opacity: .1; } 70% { opacity: 1; } 85% { opacity: .5; } 100% { opacity: 1; } }
+/* sello de ubicación, sutil y en crema */
+.intro-stamp {
+  position: absolute; left: 0; right: 0; bottom: clamp(28px, 7vh, 64px); margin: 0 auto; width: max-content; max-width: calc(100% - 32px);
+  padding: .55rem .9rem; border: 1px solid rgba(253, 239, 214, .5); border-radius: 6px;
+  color: #FDEFD6; opacity: .88; text-shadow: 0 1px 8px rgba(0, 0, 0, .6);
+  font: 800 .72rem/1 var(--font-ui); letter-spacing: .16em; text-transform: uppercase; text-align: center;
+  animation: stampIn .5s 1.1s ease-out both;
+}
+@keyframes stampIn { from { opacity: 0; transform: translateY(8px); } }
 .intro-skip {
   position: absolute; right: clamp(16px, 3vw, 32px); bottom: clamp(16px, 3vw, 28px); z-index: 2;
   pointer-events: auto; cursor: pointer; opacity: .75; transition: opacity .25s, background-color .25s;
   padding: .55rem 1.05rem; border: 1.5px solid rgba(232, 55, 43, .45); border-radius: 999px;
   background: rgba(253, 239, 214, .7); color: #E8372B; font: 700 .85rem/1 var(--font-ui); letter-spacing: .02em;
+  animation: skipHide .25s 1.65s both;                  /* desaparece justo antes de que empiece la transición al Hero */
 }
+@keyframes skipHide { to { opacity: 0; visibility: hidden; } }
 .intro-skip:hover, .intro-skip:focus-visible { opacity: 1; background: #FDEFD6; }
 .intro-skip:focus-visible { outline: 2px solid #E8372B; outline-offset: 3px; }
+/* pantallas verticales (móvil): el letrero entra completo, centrado, y la foto se funde con el fondo nocturno por arriba y por abajo */
+@media (max-aspect-ratio: 3/4) {
+  .neon-frame {
+    width: 190vw; height: calc(190vw / 1.49375);
+    transform: translate(-46%, -50%);                  /* el letrero (≈46 % de ancho, 50 % de alto de la foto) queda en el centro */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 20%, #000 80%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0, #000 20%, #000 80%, transparent 100%);
+  }
+}
+@media (max-width: 600px) { .intro-stamp { bottom: calc(clamp(16px, 3vw, 28px) + 58px); font-size: .66rem; } }
 
 /* ===== Secciones ===== */
 .section { padding: clamp(56px, 9vw, 120px) clamp(16px, 4vw, 40px); }

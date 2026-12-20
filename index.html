@@ -11,9 +11,9 @@
   <meta name="theme-color" content="#C85212">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script>document.documentElement.classList.add('js');if(/[?&]reel=1(&|$)/.test(location.search))document.documentElement.classList.add('is-reel')</script>
+  <link rel="preload" as="image" href="assets/hero/neon.jpg" fetchpriority="high">
   <link rel="preload" as="image" href="assets/hero/wall.jpg">
   <link rel="preload" as="image" href="assets/hero/bulb.png">
-  <link rel="preload" as="image" href="assets/hero/neon.jpg">
   <link rel="preload" as="image" href="assets/logo-nav.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,12 +22,16 @@
 </head>
 <body>
 
-<!-- ============ APERTURA (2.4 s) · fotografía real: letrero apagado + foto original que chisporrotea (opacity) 0–1.7 · disolvencia sobre el Hero 1.7–2.4 ============ -->
+<!-- ============ APERTURA (2.4 s) · ventana de noche desde 0.0 s: enciende «Mama's» 0.1–0.7 · «EMPANADAS & WINE» 0.65–1.1 · sello 1.1 · se disuelve sobre el Hero 1.7–2.4 ============ -->
 <div class="intro">
-  <div class="intro-scene" aria-hidden="true">
-    <img class="intro-photo" src="assets/hero/neon.jpg" alt="">
-    <img class="intro-lit" src="assets/hero/neon.jpg" alt="">
-  </div>
+  <div class="intro-scene">
+    <div class="neon-frame" aria-hidden="true">
+      <img class="intro-photo" src="assets/hero/neon.jpg" alt="" fetchpriority="high">
+      <img class="intro-lit intro-lit--a" src="assets/hero/neon.jpg" alt="">
+      <img class="intro-lit intro-lit--b" src="assets/hero/neon.jpg" alt="">
+      <img class="intro-lit intro-lit--c" src="assets/hero/neon.jpg" alt="">
+    </div>
+    <p class="intro-stamp">Vaasankatu 11 · Kallio, Helsinki</p>
   </div>
   <button type="button" class="intro-skip" data-i18n="intro.skip">Skip →</button>
 </div>
