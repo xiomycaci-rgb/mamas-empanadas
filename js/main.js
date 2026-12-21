@@ -16,6 +16,12 @@
       'hero.bubble': 'Handmade every day',
       'hero.stamp': 'Kallio · Freshly baked',
       'intro.skip': 'Skip →',
+      'man.title': 'What are em·pa·na·das?',
+      'man.body': '“Folded pastries made by folding dough around a savoury filling and baking it golden — Argentine family recipes made by hand every day in Kallio.”',
+      'u1': 'Our classic beef & olive recipe — baked crisp!',
+      'u2': 'Pairs amazingly with a glass of white wine!',
+      'u3': 'Broccoli, spinach & feta — Greek inspired!',
+      'u4': '100% plant-based Andean sweet corn & coconut!',
       'emp.title': 'The empanadas',
       'emp.lead': 'Four shapes, so you always know which one you’re holding.',
       'd1.desc': 'The house classic, folded by hand and sealed with a braided edge.',
@@ -73,6 +79,12 @@
       'hero.bubble': 'Käsintehtyä joka päivä',
       'hero.stamp': 'Kallio · Vastaleivottua',
       'intro.skip': 'Ohita →',
+      'man.title': 'Mitä ovat em·pa·na·dat?',
+      'man.body': '“Taikinasta taiteltuja täytettyjä leivonnaisia, jotka paistetaan kullanruskeiksi — argentiinalaisia perhereseptejä, käsin tehtyinä joka päivä Kalliossa.”',
+      'u1': 'Klassinen naudanliha–oliivi-reseptimme — paistettu rapeaksi!',
+      'u2': 'Sopii mahtavasti lasilliseen valkoviiniä!',
+      'u3': 'Parsakaalia, pinaattia ja fetaa — kreikkalaisvaikutteinen!',
+      'u4': '100 % kasvipohjaista andien makeaa maissia ja kookosta!',
       'emp.title': 'Empanadat',
       'emp.lead': 'Neljä muotoa, joten tiedät aina, mikä on kädessäsi.',
       'd1.desc': 'Talon klassikko, käsin taiteltu ja kiinni punotulla reunalla.',
@@ -208,6 +220,7 @@
       : 'Mama’s Empanadas · Handmade Argentine Empanadas & Wine in Helsinki';
     store.set('mamas-lang', next);
     renderPlanner();
+    if (window.__buildManifesto) window.__buildManifesto();
   }
 
   document.querySelectorAll('[data-lang]').forEach((b) =>
@@ -317,6 +330,68 @@
       setTimeout(open, 8000);
     }
   }
+
+  /* ---------- Manifiesto: las palabras se iluminan (crema .25 → sólido) de izquierda a derecha al bajar ---------- */
+  (function manifesto() {
+    const body = document.getElementById('manBody');
+    if (!body) return;
+    let words = [];
+    const calc = () => {
+      if (reduceMotion) { words.forEach((w) => (w.style.opacity = 1)); return; }
+      const r = body.getBoundingClientRect(), vh = window.innerHeight;
+      // 0 cuando el bloque entra por abajo (78 % de la altura) → 1 cuando su final llega al 42 %
+      const p = Math.min(1, Math.max(0, (vh * 0.78 - r.top) / (r.height + vh * 0.36)));
+      const n = words.length, soft = 3;
+      words.forEach((w, i) => { w.style.opacity = (0.25 + 0.75 * Math.min(1, Math.max(0, (p * (n + soft) - i) / soft))).toFixed(3); });
+    };
+    window.__buildManifesto = () => {
+      const txt = t('man.body');
+      body.textContent = '';
+      words = txt.split(/\s+/).map((s, i, a) => {
+        const w = document.createElement('span'); w.className = 'w'; w.textContent = s;
+        body.appendChild(w); if (i < a.length - 1) body.appendChild(document.createTextNode(' '));
+        return w;
+      });
+      calc();
+    };
+    window.addEventListener('scroll', calc, { passive: true });
+    window.addEventListener('resize', calc);
+  })();
+
+  /* ---------- Urito en zigzag (L → R → L → R) tras desplegarse la pizarra ---------- */
+  (function uritoZigzag() {
+    const hang = document.getElementById('menuHang'), layer = document.getElementById('uritoLayer');
+    if (!hang || !layer) return;
+    const rows = [...hang.querySelectorAll('.dish')], figs = [...layer.querySelectorAll('.urito')];
+    const place = () => {
+      const hr = hang.getBoundingClientRect();
+      figs.forEach((f, i) => {
+        const r = rows[i].getBoundingClientRect();
+        f.style.top = (r.top - hr.top + r.height / 2 - f.offsetHeight / 2).toFixed(1) + 'px';
+      });
+    };
+    if ('ResizeObserver' in window) new ResizeObserver(place).observe(hang); else window.addEventListener('resize', place);
+    window.addEventListener('load', place);
+    place();
+    const seen = new Set(); let unrolled = false, last = 0;
+    const shown = new Set();
+    const flush = () => {
+      if (!unrolled) return;
+      figs.forEach((f, i) => {
+        if (!seen.has(i) || shown.has(i)) return;
+        shown.add(i);
+        const now = performance.now(); last = Math.max(now, last + 520);   // en cascada: nunca dos a la vez
+        setTimeout(() => f.classList.add('is-show'), last - now);
+      });
+    };
+    if (reduceMotion || !('IntersectionObserver' in window)) { figs.forEach((f) => f.classList.add('is-show')); return; }
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { seen.add(rows.indexOf(e.target)); flush(); } }), { threshold: 0.45 });
+    rows.forEach((r) => io.observe(r));
+    // la pizarra tarda ~1.6 s en desplegarse (.is-in + transición de 1.5 s): Urito entra justo después
+    const arm = () => setTimeout(() => { unrolled = true; place(); flush(); }, 1700);
+    if (hang.classList.contains('is-in')) arm();
+    else new MutationObserver((m, o) => { if (hang.classList.contains('is-in')) { o.disconnect(); arm(); } }).observe(hang, { attributes: true, attributeFilter: ['class'] });
+  })();
 
   /* ---------- Inicio ---------- */
   const saved = store.get('mamas-lang');
