@@ -133,10 +133,7 @@ a { color: inherit; }
 /* pared real: textura de la fotografía, tono #C85212 (sin cambios) */
 .wall {
   position: absolute; inset: 0; z-index: 0;
-  background:
-    radial-gradient(ellipse 78% 74% at 50% 30%, transparent 36%, rgba(30, 8, 0, .36) 100%),
-    url("../assets/hero/wall.jpg") center top / cover,
-    #C85212;
+  background: url("../assets/hero/wall.jpg") center / cover fixed, #C85212;   /* misma textura y alineación que .wall-run: sin costura */
   animation: wallRoom 1.55s calc(var(--t-lit) - .65s) ease-in-out both;   /* noche → penumbra .38 (1.7–2.1) · se sostiene .25 s · luz plena con el foquito (2.35–3.25 s) */
 }
 .wall-glow {
@@ -233,7 +230,8 @@ a { color: inherit; }
 .hero-art:hover .fl--3 .pp { translate: 0 -13px; }
 .fl:hover .pp { translate: 0 -16px; }
 .emp { display: block; width: 100%; height: auto; }   /* PNG sin fondo artificial ni sombras: el mix-blend-mode va en .fl, que es el que comparte contexto con el plato */
-.hero-art .fl { mix-blend-mode: multiply; }
+.hero-art .fl { mix-blend-mode: normal; }
+.hero-art .emp { filter: drop-shadow(0 8px 12px rgba(68, 28, 8, 0.28)); }
 
 /* spring de entrada + flote suave */
 .pp {
@@ -433,7 +431,11 @@ h2 { font-weight: 800; font-size: clamp(2rem, 5.5vw, 3.4rem); line-height: 1.05;
 
 /* ===== Manifiesto: sobre la pared naranja real, se ilumina palabra a palabra con el scroll ===== */
 /* una sola pared continua detrás del Hero y del manifiesto: el manifiesto no tiene fondo propio */
-.wall-run { position: relative; background: url("../assets/hero/wall-tall.jpg") center top / 100% auto, #C85212; }
+.wall-run { position: relative; background: url("../assets/hero/wall.jpg") center / cover fixed, #C85212; }   /* UN solo contenedor de pared: Hero + Manifiesto + Pizarra */
+@media (hover: none) {                       /* iOS ignora «fixed»: en táctil la pared es una sola imagen alta, alineada arriba en ambos */
+  .wall-run { background: url("../assets/hero/wall-tall.jpg") center top / 100% auto repeat-y, #C85212; }
+  .wall { background: url("../assets/hero/wall-tall.jpg") center top / 100% auto, #C85212; }
+}
 .manifesto {
   position: relative; isolation: isolate; text-align: center;
   padding: clamp(84px, 12vw, 168px) clamp(20px, 5vw, 56px);
@@ -441,7 +443,7 @@ h2 { font-weight: 800; font-size: clamp(2rem, 5.5vw, 3.4rem); line-height: 1.05;
   color: var(--cream);
 }
 .manifesto::before, .manifesto::after { content: none !important; display: none !important; }
-.man-tone { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(180deg, rgba(30, 8, 0, .33) 0, rgba(30, 8, 0, 0) 38%, rgba(30, 8, 0, 0) 62%, rgba(30, 8, 0, .21) 100%); }   /* enlaza el borde oscuro del Hero con el de la pizarra */
+.man-tone { display: none; }   /* enlaza el borde oscuro del Hero con el de la pizarra */
 .manifesto-in { position: relative; z-index: 1; max-width: 1020px; margin-inline: auto; }
 .man-title { font: 800 clamp(.95rem, 1.6vw, 1.2rem)/1.5 var(--font-ui); letter-spacing: .22em; text-transform: uppercase; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: .4rem 1rem; }
 .man-body { margin-top: clamp(1.4rem, 3vw, 2.4rem); font: 700 clamp(1.55rem, 3.9vw, 3.1rem)/1.28 var(--font-ui); letter-spacing: -.02em; text-wrap: balance; text-shadow: 0 2px 18px rgba(90, 28, 0, .3); }
@@ -489,11 +491,7 @@ h2 { font-weight: 800; font-size: clamp(2rem, 5.5vw, 3.4rem); line-height: 1.05;
 .section--menu {
   position: relative; isolation: isolate;
   padding-top: clamp(72px, 9vw, 120px);
-  background:
-    radial-gradient(ellipse 80% 55% at 50% 38%, rgba(255, 170, 70, .16), transparent 70%),
-    radial-gradient(ellipse 88% 78% at 50% 46%, transparent 42%, rgba(30, 8, 0, .66) 100%),
-    url("../assets/hero/wall.jpg") center / cover,
-    #C85212;
+  background: transparent;                    /* la pared continua de .wall-run se ve a través: sin parches ni viñeta de corte */
 }
 .menu-hang { position: relative; width: min(1040px, calc(100% - 2 * var(--ext) - 8px)); margin-inline: auto; }
 .menu-hang .rail { animation: none; }
