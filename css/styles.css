@@ -232,7 +232,8 @@ a { color: inherit; }
 .hero-art:hover .fl--2 .pp { translate: 7px -9px; }
 .hero-art:hover .fl--3 .pp { translate: 0 -13px; }
 .fl:hover .pp { translate: 0 -16px; }
-.emp { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 2.5px rgba(196, 124, 48, .55)) drop-shadow(0 14px 10px rgba(60, 20, 0, .35)); }   /* borde cálido difuminado: integra el recorte sobre el plato */
+.emp { display: block; width: 100%; height: auto; }   /* PNG sin fondo artificial ni sombras: el mix-blend-mode va en .fl, que es el que comparte contexto con el plato */
+.hero-art .fl { mix-blend-mode: multiply; }
 
 /* spring de entrada + flote suave */
 .pp {
@@ -431,15 +432,17 @@ h2 { font-weight: 800; font-size: clamp(2rem, 5.5vw, 3.4rem); line-height: 1.05;
 .vswitch[aria-checked="true"] .vs-knob { transform: translateX(20px); }
 
 /* ===== Manifiesto: sobre la pared naranja real, se ilumina palabra a palabra con el scroll ===== */
+/* una sola pared continua detrás del Hero y del manifiesto: el manifiesto no tiene fondo propio */
+.wall-run { position: relative; background: url("../assets/hero/wall-tall.jpg") center top / 100% auto, #C85212; }
 .manifesto {
   position: relative; isolation: isolate; text-align: center;
   padding: clamp(84px, 12vw, 168px) clamp(20px, 5vw, 56px);
-  background:
-    linear-gradient(180deg, rgba(30, 8, 0, .29) 0, rgba(30, 8, 0, .15) 45%, rgba(30, 8, 0, .22) 100%),   /* mismo tono que el borde inferior del Hero: sin banda más clara */
-    url("../assets/hero/wall.jpg") center top / cover, #C85212;
+  background: transparent !important; box-shadow: none !important;
   color: var(--cream);
 }
-.manifesto-in { max-width: 1020px; margin-inline: auto; }
+.manifesto::before, .manifesto::after { content: none !important; display: none !important; }
+.man-tone { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(180deg, rgba(30, 8, 0, .33) 0, rgba(30, 8, 0, 0) 38%, rgba(30, 8, 0, 0) 62%, rgba(30, 8, 0, .21) 100%); }   /* enlaza el borde oscuro del Hero con el de la pizarra */
+.manifesto-in { position: relative; z-index: 1; max-width: 1020px; margin-inline: auto; }
 .man-title { font: 800 clamp(.95rem, 1.6vw, 1.2rem)/1.5 var(--font-ui); letter-spacing: .22em; text-transform: uppercase; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: .4rem 1rem; }
 .man-body { margin-top: clamp(1.4rem, 3vw, 2.4rem); font: 700 clamp(1.55rem, 3.9vw, 3.1rem)/1.28 var(--font-ui); letter-spacing: -.02em; text-wrap: balance; text-shadow: 0 2px 18px rgba(90, 28, 0, .3); }
 .man-body .w { color: var(--cream); opacity: .25; }           /* crema tenue → crema sólido #FDEFD6 */
@@ -455,7 +458,7 @@ h2 { font-weight: 800; font-size: clamp(2rem, 5.5vw, 3.4rem); line-height: 1.05;
     --uc: var(--red); --uw: min(116px, calc(var(--g) * .66));
     display: flex; flex-direction: column; align-items: center; gap: 12px;
     position: absolute; z-index: 5; margin: 0; top: 0; width: calc(var(--g) - 14px); pointer-events: none;
-    opacity: 0; transition: opacity .5s ease-out, top .95s cubic-bezier(.34, 1.3, .64, 1), left .95s cubic-bezier(.34, 1.3, .64, 1);
+    opacity: 0; transition: opacity .5s ease-out, top .45s cubic-bezier(.22, 1, .36, 1), left .8s cubic-bezier(.34, 1.3, .64, 1);
   }
   .urito.is-on { opacity: 1; }
   .urito--l { left: calc(-1 * (var(--g) - 10px)); }
@@ -480,7 +483,7 @@ h2 { font-weight: 800; font-size: clamp(2rem, 5.5vw, 3.4rem); line-height: 1.05;
   .dish-note img { flex: none; width: 34px; height: 34px; border-radius: 50%; object-fit: cover; object-position: 50% 12%; background: var(--paper); border: 1.5px solid var(--accent); }
   .dish--vegan .dish-note { --accent: var(--blue); }
 }
-@media (prefers-reduced-motion: reduce) { .dish.is-seen .dish-art > img, .dish.is-seen .arrow path, .dish.is-seen .spark--dish { animation: none !important; } .js .dish:not(.is-seen) .arrow path { stroke-dashoffset: 0; } .js .dish:not(.is-seen) .spark--dish, .js .dish:not(.is-seen) .dish-art > img { opacity: 1; } .man-body .w { opacity: 1 !important; } .urito, .urito > img { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .dish.is-seen .dish-art > img, .dish.is-seen .arrow path, .dish.is-seen .star { animation: none !important; } .js .dish:not(.is-seen) .arrow path { stroke-dashoffset: 0; } .js .dish:not(.is-seen) .star, .js .dish:not(.is-seen) .dish-art > img { opacity: 1; } .man-body .w { opacity: 1 !important; } .urito, .urito > img { transition: none !important; } }
 
 /* ===== Menu: colgado de la pared, como el cartel del local ===== */
 .section--menu {
@@ -536,10 +539,7 @@ h2 { font-weight: 800; font-size: clamp(2rem, 5.5vw, 3.4rem); line-height: 1.05;
 .dish:nth-child(even) .dish-text p { margin-left: auto; }
 .arrow { width: 64px; height: 38px; fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; margin-bottom: .3rem; transition: stroke .5s; }
 .dish:nth-child(even) .arrow { margin-left: auto; transform: scaleX(-1); }
-.dish-art .spark--dish { top: 4%; right: 8%; width: 28px; height: 28px; z-index: 2; }
-.dish:nth-child(even) .dish-art .spark--dish { right: auto; left: 8%; }
-.spark--dish2 { top: auto !important; bottom: 12%; right: 2% !important; left: auto !important; width: 16px !important; height: 16px !important; }
-.tag {
+.dish:nth-child(even) .tag {
   display: inline-block; margin-top: .7rem; padding: .25rem .8rem; border-radius: 999px;
   font-weight: 700; font-size: .85rem; background: var(--blue); color: #fff;
   max-height: 0; opacity: 0; overflow: hidden; padding-block: 0; transition: opacity .5s, max-height .5s, padding .5s;
@@ -549,21 +549,31 @@ html[data-vegan="on"] .dish--vegan .tag { max-height: 2rem; opacity: 1; padding-
 html[data-vegan="on"] .dish--vegan .dish-art img { transform: scale(1.06) rotate(-2deg); }
 .dish-art img { transition: transform .5s var(--ease); }
 
-/* cada fila se descubre al bajar: la empanada entra con rebote spring (scale .86→1, rotación -4°→0°, .65 s), la flechita se traza y las chispitas titilan */
+/* cada fila se descubre al bajar: la empanada entra desde abajo con rotación y rebote (.75 s), y al asentarse brotan 3 estrellitas dibujadas a mano; la flechita se traza hacia el nombre */
 .dish-art > img { --br: -3deg; }
 .dish:nth-child(even) .dish-art > img { --br: 3deg; }
+.dish { --star: var(--red); }
+.dish--vegan { --star: var(--blue); }
 .js .dish:not(.is-seen) .dish-art > img { opacity: 0; }
-.dish.is-seen .dish-art > img { animation: empSpring .65s cubic-bezier(.34, 1.56, .64, 1) both; }
-@keyframes empSpring { from { opacity: 0; scale: .86; rotate: calc(var(--br) - 4deg); } 60% { opacity: 1; } }
-.js .dish:not(.is-seen) .arrow path { stroke-dashoffset: 1; }
+.dish.is-seen .dish-art > img { animation: empSpring .75s cubic-bezier(.34, 1.56, .64, 1) both; }
+@keyframes empSpring { from { opacity: 0; scale: .8; rotate: calc(var(--br) - 8deg); translate: 0 46px; } 45% { opacity: 1; } }
 .arrow path { stroke-dasharray: 1; }
-.dish.is-seen .arrow path { animation: drawOn .55s .3s ease-out both; }
-.dish.is-seen .arrow path + path { animation-delay: .8s; animation-duration: .3s; }
-.js .dish:not(.is-seen) .spark--dish { opacity: 0; }
-.dish.is-seen .spark--dish { animation: sparkPop .55s cubic-bezier(.34, 1.56, .64, 1) .45s both, sparkTwinkle 2.8s 1.2s ease-in-out infinite; }
-.dish.is-seen .spark--dish2 { animation-delay: .6s, 1.6s; }
-@keyframes sparkPop { from { opacity: 0; scale: 0; rotate: -45deg; } }
-@keyframes sparkTwinkle { 0%, 100% { opacity: 1; scale: 1; } 50% { opacity: .35; scale: .72; } }
+.js .dish:not(.is-seen) .arrow path { stroke-dashoffset: 1; }
+.dish.is-seen .arrow path { animation: drawOn .55s .55s ease-out both; }
+.dish.is-seen .arrow path + path { animation-delay: 1.05s; animation-duration: .3s; }
+.star { position: absolute; z-index: 2; fill: var(--star); stroke: var(--star); stroke-width: .8; stroke-linejoin: round; pointer-events: none; transition: fill .5s, stroke .5s; }
+.star--1 { width: 18px; height: 18px; top: 6%; right: 10%; }
+.star--2 { width: 14px; height: 14px; bottom: 14%; left: 8%; }
+.star--3 { width: 16px; height: 16px; top: 38%; right: 0; }
+.dish:nth-child(even) .star--1 { right: auto; left: 10%; }
+.dish:nth-child(even) .star--3 { right: auto; left: 0; }
+.dish:nth-child(even) .star--2 { left: auto; right: 8%; }
+.js .dish:not(.is-seen) .star { opacity: 0; }
+.dish.is-seen .star { animation: starBurst .6s cubic-bezier(.34, 1.56, .64, 1) .75s both, starTwinkle 2.4s ease-in-out 1.5s infinite; }
+.dish.is-seen .star--2 { animation-delay: .9s, 1.8s; }
+.dish.is-seen .star--3 { animation-delay: 1.05s, 2.1s; }
+@keyframes starBurst { 0% { opacity: 0; scale: 0; rotate: -30deg; } 60% { opacity: 1; scale: 1.2; } 100% { opacity: 1; scale: 1; rotate: 0deg; } }
+@keyframes starTwinkle { 0%, 100% { opacity: 1; scale: 1; } 50% { opacity: .4; scale: .75; } }
 /* aparición escalonada cuando el menú se despliega */
 .js .dish:not(.is-seen) .dish-art, .js .dish:not(.is-seen) .dish-text { opacity: 0; transform: translateY(26px); }
 @media (max-width: 560px) {

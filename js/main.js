@@ -18,9 +18,9 @@
       'intro.skip': 'Skip →',
       'man.title': 'What are empanadas?',
       'man.body': '“Golden baked pastries folded by hand around rich savoury fillings. Argentine family recipes made fresh every day in Kallio.”',
-      'u1': 'Our classic beef & olive recipe — baked crisp!',
+      'u1': 'Our classic beef & olive recipe, baked crisp!',
       'u2': 'Pairs amazingly with a glass of white wine!',
-      'u3': 'Broccoli, spinach & feta — Greek inspired!',
+      'u3': 'Broccoli, spinach & feta, Greek inspired!',
       'u4': '100% plant-based Andean sweet corn & coconut!',
       'u5': 'Save room for our Basque cheesecake & alfajores!',
       'emp.title': 'The empanadas',
@@ -82,9 +82,9 @@
       'intro.skip': 'Ohita →',
       'man.title': 'Mitä ovat empanadat?',
       'man.body': '“Kullanruskeiksi paistettuja leivonnaisia, käsin taiteltuja täyteläisten suolaisten täytteiden ympärille. Argentiinalaisia perhereseptejä, tehtyinä tuoreina joka päivä Kalliossa.”',
-      'u1': 'Klassinen naudanliha–oliivi-reseptimme — paistettu rapeaksi!',
+      'u1': 'Klassinen naudanliha ja oliivi, paistettu rapeaksi!',
       'u2': 'Sopii mahtavasti lasilliseen valkoviiniä!',
-      'u3': 'Parsakaalia, pinaattia ja fetaa — kreikkalaisvaikutteinen!',
+      'u3': 'Parsakaalia, pinaattia ja fetaa, kreikkalaisvaikutteinen!',
       'u4': '100 % kasvipohjaista andien makeaa maissia ja kookosta!',
       'u5': 'Jätä tilaa baskijuustokakulle ja alfajoreille!',
       'emp.title': 'Empanadat',
@@ -361,22 +361,31 @@
     window.addEventListener('resize', calc);
   })();
 
-  /* ---------- UN solo Urito: acompaña el scroll por la pizarra en zigzag (L → R → L → R) ---------- */
+  /* ---------- UN solo Urito: sigue el scroll en tiempo real (rAF) y se coloca en la fila más cercana al centro de la ventana ---------- */
   (function uritoZigzag() {
     const hang = document.getElementById('menuHang'), fig = document.getElementById('urito'), bubble = document.getElementById('uritoBubble');
     if (!hang || !fig || !bubble) return;
     const dishes = [...hang.querySelectorAll('.dish')];
     const sweetsTitle = hang.querySelector('.sweets-title');
-    const rows = sweetsTitle ? [...dishes, sweetsTitle] : dishes;     // 4 empanadas + «Something sweet»
+    const rows = sweetsTitle ? [...dishes, sweetsTitle] : dishes;     // 5 filas: Tradicional, Quatro Quesos, Verde, Humita Vegan, Something sweet
     const desktop = window.matchMedia('(min-width: 900px)');
-    let unrolled = false, cur = -1, placed = false, swapT = 0;
+    let cur = -1, placed = false, swapT = 0, ready = reduceMotion;
     const setText = (i) => { bubble.textContent = t('u' + (i + 1)); };
     window.__uritoRefresh = () => { if (cur >= 0) setText(cur); };
+    // cada empanada se «descubre» al entrar en pantalla (se mide en cada frame, nunca se salta ninguna)
+    const seen = new Set(); let lastAt = 0;
+    const reveal = (d) => {
+      if (seen.has(d)) return; seen.add(d);
+      const now = performance.now(); lastAt = Math.max(now, lastAt + 130);
+      setTimeout(() => d.classList.add('is-seen'), reduceMotion ? 0 : lastAt - now);
+    };
     function update() {
-      if (!unrolled || !desktop.matches) { fig.classList.remove('is-on'); return; }
-      const vh = window.innerHeight, hr = hang.getBoundingClientRect();
+      const vh = window.innerHeight;
+      if (hang.classList.contains('is-in') && ready) dishes.forEach((d) => { const r = d.getBoundingClientRect(); if (r.top < vh * 0.88 && r.bottom > vh * 0.08) reveal(d); });
+      if (!ready || !desktop.matches) { fig.classList.remove('is-on'); return; }
+      const hr = hang.getBoundingClientRect();
       if (hr.bottom < vh * 0.32 || hr.top > vh) { fig.classList.remove('is-on'); return; }       // se desvanece al salir de la pizarra
-      // fila activa = la más cercana al centro de la pantalla
+      // fila activa = la más cercana al centro de la ventana
       let best = 0, bd = Infinity;
       rows.forEach((r, i) => { const b = r.getBoundingClientRect(); const d = Math.abs(b.top + b.height / 2 - vh * 0.5); if (d < bd) { bd = d; best = i; } });
       const rr = rows[best].getBoundingClientRect();
@@ -389,7 +398,7 @@
         fig.classList.toggle('urito--r', best % 2 === 1);
         fig.classList.toggle('urito--vegan', best === 3);
         if (first) setText(best);
-        else { bubble.classList.add('is-swap'); clearTimeout(swapT); swapT = setTimeout(() => { setText(cur); bubble.classList.remove('is-swap'); }, 200); }
+        else { bubble.classList.add('is-swap'); clearTimeout(swapT); swapT = setTimeout(() => { setText(cur); bubble.classList.remove('is-swap'); }, 160); }
       }
       fig.classList.add('is-on');
     }
@@ -398,20 +407,11 @@
     window.addEventListener('scroll', q, { passive: true });
     window.addEventListener('resize', q);
     if ('ResizeObserver' in window) new ResizeObserver(q).observe(hang);
-    // la pizarra tarda ~1.6 s en desplegarse (.is-in + transición 1.5 s): Urito aparece justo después
-    // cada empanada se «descubre» al bajar: entra con rebote spring, se traza la flechita y titilan las chispitas
-    const seen = new Set(); let lastAt = 0;
-    const reveal = (d) => {
-      if (seen.has(d)) return; seen.add(d);
-      const now = performance.now(); lastAt = Math.max(now, lastAt + 140);
-      setTimeout(() => d.classList.add('is-seen'), reduceMotion ? 0 : lastAt - now);
-    };
-    const visible = new Set();
-    const io = ('IntersectionObserver' in window) ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { visible.add(e.target); if (unrolled) reveal(e.target); } }), { threshold: 0.3 }) : null;
-    if (io) dishes.forEach((d) => io.observe(d)); else dishes.forEach((d) => d.classList.add('is-seen'));
-    const arm = () => setTimeout(() => { unrolled = true; visible.forEach(reveal); q(); }, reduceMotion ? 0 : 1500);
+    // la pizarra tarda ~1.5 s en desplegarse: justo después empiezan las entradas y Urito
+    const arm = () => setTimeout(() => { ready = true; q(); }, reduceMotion ? 0 : 1300);
     if (hang.classList.contains('is-in')) arm();
     else new MutationObserver((m, o) => { if (hang.classList.contains('is-in')) { o.disconnect(); arm(); } }).observe(hang, { attributes: true, attributeFilter: ['class'] });
+    if (!('IntersectionObserver' in window)) dishes.forEach((d) => d.classList.add('is-seen'));
   })();
 
   /* ---------- Inicio ---------- */

@@ -96,6 +96,7 @@
 <main id="top">
 
 <!-- ============ HERO · EL MURO ABIERTO ============ -->
+<div class="wall-run">
 <section class="hero" aria-labelledby="hero-title">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="spark" viewBox="0 0 40 40"><path d="M20 4v32M4 20h32"/></symbol></svg>
 
@@ -157,11 +158,14 @@
 
 <!-- ============ MANIFIESTO · directo sobre la MISMA pared naranja del Hero (sin banda), se ilumina palabra a palabra al hacer scroll ============ -->
 <section class="manifesto" id="manifesto" aria-labelledby="man-title">
+  <span class="man-tone" aria-hidden="true"></span>
   <div class="manifesto-in">
     <h2 id="man-title" class="man-title" data-i18n="man.title">What are empanadas?</h2>
     <p class="man-body" id="manBody" data-i18n="man.body">“Golden baked pastries folded by hand around rich savoury fillings. Argentine family recipes made fresh every day in Kallio.”</p>
   </div>
 </section>
+
+</div>
 
 <!-- ============ EMPANADAS ============ -->
 <section class="section section--menu" id="empanadas" aria-labelledby="emp-title">
@@ -185,22 +189,22 @@
     <ul class="dishes">
       <li class="dish">
         <div class="dish-art">
-          <img src="assets/tradicional.png" alt="Tradicional" width="354" height="275" loading="lazy">
-          <svg class="spark spark--dish" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4v32M4 20h32"/></svg>
+          <img src="assets/tradicional-solid.png" alt="Tradicional" width="354" height="275" loading="lazy">
+          <svg class="star star--1" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5c.9 5.2 2.3 8.6 4.6 9.7 2.1 1 4.3 1.4 6 1.6-1.8.4-4 .9-6 1.9-2.4 1.2-3.7 4.4-4.6 9.8-.9-5.4-2.2-8.6-4.7-9.8-2-1-4.2-1.4-5.9-1.8 1.7-.2 3.9-.6 5.9-1.6C9.7 10.1 11.1 6.7 12 1.5z"/></svg><svg class="star star--2" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5c.9 5.2 2.3 8.6 4.6 9.7 2.1 1 4.3 1.4 6 1.6-1.8.4-4 .9-6 1.9-2.4 1.2-3.7 4.4-4.6 9.8-.9-5.4-2.2-8.6-4.7-9.8-2-1-4.2-1.4-5.9-1.8 1.7-.2 3.9-.6 5.9-1.6C9.7 10.1 11.1 6.7 12 1.5z"/></svg><svg class="star star--3" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5c.9 5.2 2.3 8.6 4.6 9.7 2.1 1 4.3 1.4 6 1.6-1.8.4-4 .9-6 1.9-2.4 1.2-3.7 4.4-4.6 9.8-.9-5.4-2.2-8.6-4.7-9.8-2-1-4.2-1.4-5.9-1.8 1.7-.2 3.9-.6 5.9-1.6C9.7 10.1 11.1 6.7 12 1.5z"/></svg>
         </div>
         <div class="dish-text">
           <svg class="arrow" viewBox="0 0 70 40" aria-hidden="true"><path pathLength="1" d="M64 6C40 0 14 8 10 30"/><path pathLength="1" d="M2 22l8 10 10-8"/></svg>
           <h3 class="dish-name">Tradicional</h3>
           <p data-i18n="d1.desc">The house classic, folded by hand and sealed with a braided edge.</p>
           <p class="dish-price">5,50 €</p>
-          <p class="dish-note"><img src="assets/hero/owner.png" alt="" width="557" height="620" loading="lazy"><span data-i18n="u1">Our classic beef & olive recipe — baked crisp!</span></p>
+          <p class="dish-note"><img src="assets/hero/owner.png" alt="" width="557" height="620" loading="lazy"><span data-i18n="u1">Our classic beef & olive recipe, baked crisp!</span></p>
         </div>
       </li>
 
       <li class="dish">
         <div class="dish-art">
-          <img src="assets/quatro-quesos.png" alt="Quatro Quesos" width="371" height="266" loading="lazy">
-          <svg class="spark spark--dish" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4v32M4 20h32"/></svg>
+          <img src="assets/quatro-quesos-solid.png" alt="Quatro Quesos" width="371" height="266" loading="lazy">
+          <svg class="star star--1" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5c.9 5.2 2.3 8.6 4.6 9.7 2.1 1 4.3 1.4 6 1.6-1.8.4-4 .9-6 1.9-2.4 1.2-3.7 4.4-4.6 9.8-.9-5.4-2.2-8.6-4.7-9.8-2-1-4.2-1.4-5.9-1.8 1.7-.2 3.9-.6 5.9-1.6C9.7 10.1 11.1 6.7 12 1.5z"/></svg><svg class="star star--2" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5c.9 5.2 2.3 8.6 4.6 9.7 2.1 1 4.3 1.4 6 1.6-1.8.4-4 .9-6 1.9-2.4 1.2-3.7 4.4-4.6 9.8-.9-5.4-2.2-8.6-4.7-9.8-2-1-4.2-1.4-5.9-1.8 1.7-.2 3.9-.6 5.9-1.6C9.7 10.1 11.1 6.7 12 1.5z"/></svg><svg class="star star--3" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5c.9 5.2 2.3 8.6 4.6 9.7 2.1 1 4.3 1.4 6 1.6-1.8.4-4 .9-6 1.9-2.4 1.2-3.7 4.4-4.6 9.8-.9-5.4-2.2-8.6-4.7-9.8-2-1-4.2-1.4-5.9-1.8 1.7-.2 3.9-.6 5.9-1.6C9.7 10.1 11.1 6.7 12 1.5z"/></svg>
         </div>
         <div class="dish-text">
           <svg class="arrow" viewBox="0 0 70 40" aria-hidden="true"><path pathLength="1" d="M64 6C40 0 14 8 10 30"/><path pathLength="1" d="M2 22l8 10 10-8"/></svg>
@@ -213,23 +217,22 @@
 
       <li class="dish">
         <div class="dish-art">
-          <img src="assets/verde.png" alt="Verde" width="350" height="287" loading="lazy">
-          <svg class="spark spark--dish" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4v32M4 20h32"/></svg>
+          <img src="assets/verde-solid.png" alt="Verde" width="350" height="287" loading="lazy">
+          <svg class="star star--1" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5c.9 5.2 2.3 8.6 4.6 9.7 2.1 1 4.3 1.4 6 1.6-1.8.4-4 .9-6 1.9-2.4 1.2-3.7 4.4-4.6 9.8-.9-5.4-2.2-8.6-4.7-9.8-2-1-4.2-1.4-5.9-1.8 1.7-.2 3.9-.6 5.9-1.6C9.7 10.1 11.1 6.7 12 1.5z"/></svg><svg class="star star--2" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5c.9 5.2 2.3 8.6 4.6 9.7 2.1 1 4.3 1.4 6 1.6-1.8.4-4 .9-6 1.9-2.4 1.2-3.7 4.4-4.6 9.8-.9-5.4-2.2-8.6-4.7-9.8-2-1-4.2-1.4-5.9-1.8 1.7-.2 3.9-.6 5.9-1.6C9.7 10.1 11.1 6.7 12 1.5z"/></svg><svg class="star star--3" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5c.9 5.2 2.3 8.6 4.6 9.7 2.1 1 4.3 1.4 6 1.6-1.8.4-4 .9-6 1.9-2.4 1.2-3.7 4.4-4.6 9.8-.9-5.4-2.2-8.6-4.7-9.8-2-1-4.2-1.4-5.9-1.8 1.7-.2 3.9-.6 5.9-1.6C9.7 10.1 11.1 6.7 12 1.5z"/></svg>
         </div>
         <div class="dish-text">
           <svg class="arrow" viewBox="0 0 70 40" aria-hidden="true"><path pathLength="1" d="M64 6C40 0 14 8 10 30"/><path pathLength="1" d="M2 22l8 10 10-8"/></svg>
           <h3 class="dish-name">Verde</h3>
           <p data-i18n="d3.desc">The green one, twisted into a ring.</p>
           <p class="dish-price">5,50 €</p>
-          <p class="dish-note"><img src="assets/hero/owner.png" alt="" width="557" height="620" loading="lazy"><span data-i18n="u3">Broccoli, spinach & feta — Greek inspired!</span></p>
+          <p class="dish-note"><img src="assets/hero/owner.png" alt="" width="557" height="620" loading="lazy"><span data-i18n="u3">Broccoli, spinach & feta, Greek inspired!</span></p>
         </div>
       </li>
 
       <li class="dish dish--vegan">
         <div class="dish-art">
           <img src="assets/humita.png" alt="Humita Vegan" width="389" height="255" loading="lazy">
-          <svg class="spark spark--dish" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4v32M4 20h32"/></svg>
-          <svg class="spark spark--dish spark--dish2" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8v24M8 20h24"/></svg>
+          <svg class="star star--1" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5c.9 5.2 2.3 8.6 4.6 9.7 2.1 1 4.3 1.4 6 1.6-1.8.4-4 .9-6 1.9-2.4 1.2-3.7 4.4-4.6 9.8-.9-5.4-2.2-8.6-4.7-9.8-2-1-4.2-1.4-5.9-1.8 1.7-.2 3.9-.6 5.9-1.6C9.7 10.1 11.1 6.7 12 1.5z"/></svg><svg class="star star--2" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5c.9 5.2 2.3 8.6 4.6 9.7 2.1 1 4.3 1.4 6 1.6-1.8.4-4 .9-6 1.9-2.4 1.2-3.7 4.4-4.6 9.8-.9-5.4-2.2-8.6-4.7-9.8-2-1-4.2-1.4-5.9-1.8 1.7-.2 3.9-.6 5.9-1.6C9.7 10.1 11.1 6.7 12 1.5z"/></svg><svg class="star star--3" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5c.9 5.2 2.3 8.6 4.6 9.7 2.1 1 4.3 1.4 6 1.6-1.8.4-4 .9-6 1.9-2.4 1.2-3.7 4.4-4.6 9.8-.9-5.4-2.2-8.6-4.7-9.8-2-1-4.2-1.4-5.9-1.8 1.7-.2 3.9-.6 5.9-1.6C9.7 10.1 11.1 6.7 12 1.5z"/></svg>
         </div>
         <div class="dish-text">
           <svg class="arrow" viewBox="0 0 70 40" aria-hidden="true"><path pathLength="1" d="M64 6C40 0 14 8 10 30"/><path pathLength="1" d="M2 22l8 10 10-8"/></svg>
@@ -258,7 +261,7 @@
       <img class="clip clip--r" src="assets/hero/clip-b1.png" alt="" width="58" height="36" loading="lazy">
     </div>
     <figure class="urito" id="urito" aria-live="polite">
-      <figcaption class="urito-bubble" id="uritoBubble">Our classic beef &amp; olive recipe — baked crisp!</figcaption>
+      <figcaption class="urito-bubble" id="uritoBubble">Our classic beef &amp; olive recipe, baked crisp!</figcaption>
       <img src="assets/hero/owner.png" alt="Urito" width="557" height="620" loading="lazy">
     </figure>
     </div>
