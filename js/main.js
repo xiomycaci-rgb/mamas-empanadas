@@ -22,6 +22,7 @@
       'u2': 'Pairs amazingly with a glass of white wine!',
       'u3': 'Broccoli, spinach & feta — Greek inspired!',
       'u4': '100% plant-based Andean sweet corn & coconut!',
+      'u5': 'Save room for our Basque cheesecake & alfajores!',
       'emp.title': 'The empanadas',
       'emp.lead': 'Four shapes, so you always know which one you’re holding.',
       'd1.desc': 'The house classic, folded by hand and sealed with a braided edge.',
@@ -85,6 +86,7 @@
       'u2': 'Sopii mahtavasti lasilliseen valkoviiniä!',
       'u3': 'Parsakaalia, pinaattia ja fetaa — kreikkalaisvaikutteinen!',
       'u4': '100 % kasvipohjaista andien makeaa maissia ja kookosta!',
+      'u5': 'Jätä tilaa baskijuustokakulle ja alfajoreille!',
       'emp.title': 'Empanadat',
       'emp.lead': 'Neljä muotoa, joten tiedät aina, mikä on kädessäsi.',
       'd1.desc': 'Talon klassikko, käsin taiteltu ja kiinni punotulla reunalla.',
@@ -363,7 +365,9 @@
   (function uritoZigzag() {
     const hang = document.getElementById('menuHang'), fig = document.getElementById('urito'), bubble = document.getElementById('uritoBubble');
     if (!hang || !fig || !bubble) return;
-    const rows = [...hang.querySelectorAll('.dish')];
+    const dishes = [...hang.querySelectorAll('.dish')];
+    const sweetsTitle = hang.querySelector('.sweets-title');
+    const rows = sweetsTitle ? [...dishes, sweetsTitle] : dishes;     // 4 empanadas + «Something sweet»
     const desktop = window.matchMedia('(min-width: 900px)');
     let unrolled = false, cur = -1, placed = false, swapT = 0;
     const setText = (i) => { bubble.textContent = t('u' + (i + 1)); };
@@ -371,7 +375,7 @@
     function update() {
       if (!unrolled || !desktop.matches) { fig.classList.remove('is-on'); return; }
       const vh = window.innerHeight, hr = hang.getBoundingClientRect();
-      if (hr.bottom < 0 || hr.top > vh) { fig.classList.remove('is-on'); return; }
+      if (hr.bottom < vh * 0.32 || hr.top > vh) { fig.classList.remove('is-on'); return; }       // se desvanece al salir de la pizarra
       // fila activa = la más cercana al centro de la pantalla
       let best = 0, bd = Infinity;
       rows.forEach((r, i) => { const b = r.getBoundingClientRect(); const d = Math.abs(b.top + b.height / 2 - vh * 0.5); if (d < bd) { bd = d; best = i; } });
@@ -395,7 +399,17 @@
     window.addEventListener('resize', q);
     if ('ResizeObserver' in window) new ResizeObserver(q).observe(hang);
     // la pizarra tarda ~1.6 s en desplegarse (.is-in + transición 1.5 s): Urito aparece justo después
-    const arm = () => setTimeout(() => { unrolled = true; q(); }, reduceMotion ? 0 : 1700);
+    // cada empanada se «descubre» al bajar: entra con rebote spring, se traza la flechita y titilan las chispitas
+    const seen = new Set(); let lastAt = 0;
+    const reveal = (d) => {
+      if (seen.has(d)) return; seen.add(d);
+      const now = performance.now(); lastAt = Math.max(now, lastAt + 140);
+      setTimeout(() => d.classList.add('is-seen'), reduceMotion ? 0 : lastAt - now);
+    };
+    const visible = new Set();
+    const io = ('IntersectionObserver' in window) ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { visible.add(e.target); if (unrolled) reveal(e.target); } }), { threshold: 0.3 }) : null;
+    if (io) dishes.forEach((d) => io.observe(d)); else dishes.forEach((d) => d.classList.add('is-seen'));
+    const arm = () => setTimeout(() => { unrolled = true; visible.forEach(reveal); q(); }, reduceMotion ? 0 : 1500);
     if (hang.classList.contains('is-in')) arm();
     else new MutationObserver((m, o) => { if (hang.classList.contains('is-in')) { o.disconnect(); arm(); } }).observe(hang, { attributes: true, attributeFilter: ['class'] });
   })();

@@ -434,7 +434,9 @@ h2 { font-weight: 800; font-size: clamp(2rem, 5.5vw, 3.4rem); line-height: 1.05;
 .manifesto {
   position: relative; isolation: isolate; text-align: center;
   padding: clamp(84px, 12vw, 168px) clamp(20px, 5vw, 56px);
-  background: url("../assets/hero/wall.jpg") center top / cover, #C85212;     /* la misma pared del Hero, sin degradados ni banda más clara */
+  background:
+    linear-gradient(180deg, rgba(30, 8, 0, .29) 0, rgba(30, 8, 0, .15) 45%, rgba(30, 8, 0, .22) 100%),   /* mismo tono que el borde inferior del Hero: sin banda más clara */
+    url("../assets/hero/wall.jpg") center top / cover, #C85212;
   color: var(--cream);
 }
 .manifesto-in { max-width: 1020px; margin-inline: auto; }
@@ -444,9 +446,8 @@ h2 { font-weight: 800; font-size: clamp(2rem, 5.5vw, 3.4rem); line-height: 1.05;
 
 /* ===== Urito: UN solo personaje que baja con el scroll en zigzag por el margen de la pared (L → R → L → R) ===== */
 .section--menu { overflow-x: clip; }
-.dish-ph { margin-top: .35rem; font: 700 1.05rem/1.2 var(--font-ui); letter-spacing: .04em; color: color-mix(in srgb, var(--accent) 70%, var(--ink)); transition: color .5s; }
 .dish-price { margin-top: .5rem; font: 800 1.2rem/1 var(--font-ui); color: var(--accent-deep); transition: color .5s; }
-.dish-text .dish-note { display: none; }
+.dish-text .dish-note, .sweets > .dish-note { display: none; }
 .urito { display: none; }
 @media (min-width: 900px) {
   .section--menu .menu-hang { --g: clamp(112px, 13vw, 190px); width: min(940px, calc(100% - 2 * var(--g))); }   /* deja a cada lado un margen de pared para Urito y su globito */
@@ -471,7 +472,7 @@ h2 { font-weight: 800; font-size: clamp(2rem, 5.5vw, 3.4rem); line-height: 1.05;
   .urito-bubble.is-swap { opacity: 0; }
 }
 @media (max-width: 899px) {
-  .dish-text .dish-note {
+  .dish-text .dish-note, .sweets > .dish-note {
     display: flex; align-items: center; gap: .5rem; margin-top: .7rem; padding: .35rem .6rem .35rem .35rem; max-width: 100%;
     border-radius: 14px; background: color-mix(in srgb, var(--accent) 9%, #fff); border: 1.5px solid var(--accent); font: 700 .78rem/1.25 var(--font-ui); text-align: left;
   }
@@ -479,7 +480,7 @@ h2 { font-weight: 800; font-size: clamp(2rem, 5.5vw, 3.4rem); line-height: 1.05;
   .dish-note img { flex: none; width: 34px; height: 34px; border-radius: 50%; object-fit: cover; object-position: 50% 12%; background: var(--paper); border: 1.5px solid var(--accent); }
   .dish--vegan .dish-note { --accent: var(--blue); }
 }
-@media (prefers-reduced-motion: reduce) { .man-body .w { opacity: 1 !important; } .urito, .urito > img { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .dish.is-seen .dish-art > img, .dish.is-seen .arrow path, .dish.is-seen .spark--dish { animation: none !important; } .js .dish:not(.is-seen) .arrow path { stroke-dashoffset: 0; } .js .dish:not(.is-seen) .spark--dish, .js .dish:not(.is-seen) .dish-art > img { opacity: 1; } .man-body .w { opacity: 1 !important; } .urito, .urito > img { transition: none !important; } }
 
 /* ===== Menu: colgado de la pared, como el cartel del local ===== */
 .section--menu {
@@ -548,12 +549,23 @@ html[data-vegan="on"] .dish--vegan .tag { max-height: 2rem; opacity: 1; padding-
 html[data-vegan="on"] .dish--vegan .dish-art img { transform: scale(1.06) rotate(-2deg); }
 .dish-art img { transition: transform .5s var(--ease); }
 
+/* cada fila se descubre al bajar: la empanada entra con rebote spring (scale .86→1, rotación -4°→0°, .65 s), la flechita se traza y las chispitas titilan */
+.dish-art > img { --br: -3deg; }
+.dish:nth-child(even) .dish-art > img { --br: 3deg; }
+.js .dish:not(.is-seen) .dish-art > img { opacity: 0; }
+.dish.is-seen .dish-art > img { animation: empSpring .65s cubic-bezier(.34, 1.56, .64, 1) both; }
+@keyframes empSpring { from { opacity: 0; scale: .86; rotate: calc(var(--br) - 4deg); } 60% { opacity: 1; } }
+.js .dish:not(.is-seen) .arrow path { stroke-dashoffset: 1; }
+.arrow path { stroke-dasharray: 1; }
+.dish.is-seen .arrow path { animation: drawOn .55s .3s ease-out both; }
+.dish.is-seen .arrow path + path { animation-delay: .8s; animation-duration: .3s; }
+.js .dish:not(.is-seen) .spark--dish { opacity: 0; }
+.dish.is-seen .spark--dish { animation: sparkPop .55s cubic-bezier(.34, 1.56, .64, 1) .45s both, sparkTwinkle 2.8s 1.2s ease-in-out infinite; }
+.dish.is-seen .spark--dish2 { animation-delay: .6s, 1.6s; }
+@keyframes sparkPop { from { opacity: 0; scale: 0; rotate: -45deg; } }
+@keyframes sparkTwinkle { 0%, 100% { opacity: 1; scale: 1; } 50% { opacity: .35; scale: .72; } }
 /* aparición escalonada cuando el menú se despliega */
-.js .menu-hang:not(.is-in) .dish-art, .js .menu-hang:not(.is-in) .dish-text { opacity: 0; transform: translateY(26px); }
-.menu-hang.is-in .dish:nth-child(1) :is(.dish-art, .dish-text) { transition-delay: .7s; }
-.menu-hang.is-in .dish:nth-child(2) :is(.dish-art, .dish-text) { transition-delay: .9s; }
-.menu-hang.is-in .dish:nth-child(3) :is(.dish-art, .dish-text) { transition-delay: 1.1s; }
-.menu-hang.is-in .dish:nth-child(4) :is(.dish-art, .dish-text) { transition-delay: 1.3s; }
+.js .dish:not(.is-seen) .dish-art, .js .dish:not(.is-seen) .dish-text { opacity: 0; transform: translateY(26px); }
 @media (max-width: 560px) {
   .menu-hang { --k: .66; }
   .dish { grid-template-columns: 1fr 1.1fr; }
@@ -562,7 +574,7 @@ html[data-vegan="on"] .dish--vegan .dish-art img { transform: scale(1.06) rotate
 @media (prefers-reduced-motion: reduce) {
   .menu-hang .unroll, .dish-art, .dish-text { transition: none !important; }
   .js .menu-hang:not(.is-in) .unroll { grid-template-rows: 1fr; }
-  .js .menu-hang:not(.is-in) .dish-art, .js .menu-hang:not(.is-in) .dish-text { opacity: 1; transform: none; }
+  .js .dish:not(.is-seen) .dish-art, .js .dish:not(.is-seen) .dish-text { opacity: 1; transform: none; }
 }
 
 /* ===== Sweets ===== */
