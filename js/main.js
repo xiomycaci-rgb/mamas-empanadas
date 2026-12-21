@@ -16,8 +16,8 @@
       'hero.bubble': 'Handmade every day',
       'hero.stamp': 'Kallio · Freshly baked',
       'intro.skip': 'Skip →',
-      'man.title': 'What are em·pa·na·das?',
-      'man.body': '“Folded pastries made by folding dough around a savoury filling and baking it golden — Argentine family recipes made by hand every day in Kallio.”',
+      'man.title': 'What are empanadas?',
+      'man.body': '“Golden baked pastries folded by hand around rich savoury fillings. Argentine family recipes made fresh every day in Kallio.”',
       'u1': 'Our classic beef & olive recipe — baked crisp!',
       'u2': 'Pairs amazingly with a glass of white wine!',
       'u3': 'Broccoli, spinach & feta — Greek inspired!',
@@ -79,8 +79,8 @@
       'hero.bubble': 'Käsintehtyä joka päivä',
       'hero.stamp': 'Kallio · Vastaleivottua',
       'intro.skip': 'Ohita →',
-      'man.title': 'Mitä ovat em·pa·na·dat?',
-      'man.body': '“Taikinasta taiteltuja täytettyjä leivonnaisia, jotka paistetaan kullanruskeiksi — argentiinalaisia perhereseptejä, käsin tehtyinä joka päivä Kalliossa.”',
+      'man.title': 'Mitä ovat empanadat?',
+      'man.body': '“Kullanruskeiksi paistettuja leivonnaisia, käsin taiteltuja täyteläisten suolaisten täytteiden ympärille. Argentiinalaisia perhereseptejä, tehtyinä tuoreina joka päivä Kalliossa.”',
       'u1': 'Klassinen naudanliha–oliivi-reseptimme — paistettu rapeaksi!',
       'u2': 'Sopii mahtavasti lasilliseen valkoviiniä!',
       'u3': 'Parsakaalia, pinaattia ja fetaa — kreikkalaisvaikutteinen!',
@@ -221,6 +221,7 @@
     store.set('mamas-lang', next);
     renderPlanner();
     if (window.__buildManifesto) window.__buildManifesto();
+    if (window.__uritoRefresh) window.__uritoRefresh();
   }
 
   document.querySelectorAll('[data-lang]').forEach((b) =>
@@ -358,37 +359,43 @@
     window.addEventListener('resize', calc);
   })();
 
-  /* ---------- Urito en zigzag (L → R → L → R) tras desplegarse la pizarra ---------- */
+  /* ---------- UN solo Urito: acompaña el scroll por la pizarra en zigzag (L → R → L → R) ---------- */
   (function uritoZigzag() {
-    const hang = document.getElementById('menuHang'), layer = document.getElementById('uritoLayer');
-    if (!hang || !layer) return;
-    const rows = [...hang.querySelectorAll('.dish')], figs = [...layer.querySelectorAll('.urito')];
-    const place = () => {
-      const hr = hang.getBoundingClientRect();
-      figs.forEach((f, i) => {
-        const r = rows[i].getBoundingClientRect();
-        f.style.top = (r.top - hr.top + r.height / 2 - f.offsetHeight / 2).toFixed(1) + 'px';
-      });
-    };
-    if ('ResizeObserver' in window) new ResizeObserver(place).observe(hang); else window.addEventListener('resize', place);
-    window.addEventListener('load', place);
-    place();
-    const seen = new Set(); let unrolled = false, last = 0;
-    const shown = new Set();
-    const flush = () => {
-      if (!unrolled) return;
-      figs.forEach((f, i) => {
-        if (!seen.has(i) || shown.has(i)) return;
-        shown.add(i);
-        const now = performance.now(); last = Math.max(now, last + 520);   // en cascada: nunca dos a la vez
-        setTimeout(() => f.classList.add('is-show'), last - now);
-      });
-    };
-    if (reduceMotion || !('IntersectionObserver' in window)) { figs.forEach((f) => f.classList.add('is-show')); return; }
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { seen.add(rows.indexOf(e.target)); flush(); } }), { threshold: 0.45 });
-    rows.forEach((r) => io.observe(r));
-    // la pizarra tarda ~1.6 s en desplegarse (.is-in + transición de 1.5 s): Urito entra justo después
-    const arm = () => setTimeout(() => { unrolled = true; place(); flush(); }, 1700);
+    const hang = document.getElementById('menuHang'), fig = document.getElementById('urito'), bubble = document.getElementById('uritoBubble');
+    if (!hang || !fig || !bubble) return;
+    const rows = [...hang.querySelectorAll('.dish')];
+    const desktop = window.matchMedia('(min-width: 900px)');
+    let unrolled = false, cur = -1, placed = false, swapT = 0;
+    const setText = (i) => { bubble.textContent = t('u' + (i + 1)); };
+    window.__uritoRefresh = () => { if (cur >= 0) setText(cur); };
+    function update() {
+      if (!unrolled || !desktop.matches) { fig.classList.remove('is-on'); return; }
+      const vh = window.innerHeight, hr = hang.getBoundingClientRect();
+      if (hr.bottom < 0 || hr.top > vh) { fig.classList.remove('is-on'); return; }
+      // fila activa = la más cercana al centro de la pantalla
+      let best = 0, bd = Infinity;
+      rows.forEach((r, i) => { const b = r.getBoundingClientRect(); const d = Math.abs(b.top + b.height / 2 - vh * 0.5); if (d < bd) { bd = d; best = i; } });
+      const rr = rows[best].getBoundingClientRect();
+      const top = rr.top - hr.top + rr.height / 2 - fig.offsetHeight * 0.62;
+      if (!placed) { fig.style.transition = 'none'; fig.style.top = top.toFixed(1) + 'px'; void fig.offsetWidth; fig.style.transition = ''; placed = true; }
+      else fig.style.top = top.toFixed(1) + 'px';
+      if (best !== cur) {
+        const first = cur < 0; cur = best;
+        fig.classList.toggle('urito--l', best % 2 === 0);
+        fig.classList.toggle('urito--r', best % 2 === 1);
+        fig.classList.toggle('urito--vegan', best === 3);
+        if (first) setText(best);
+        else { bubble.classList.add('is-swap'); clearTimeout(swapT); swapT = setTimeout(() => { setText(cur); bubble.classList.remove('is-swap'); }, 200); }
+      }
+      fig.classList.add('is-on');
+    }
+    let raf = 0;
+    const q = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); }); };
+    window.addEventListener('scroll', q, { passive: true });
+    window.addEventListener('resize', q);
+    if ('ResizeObserver' in window) new ResizeObserver(q).observe(hang);
+    // la pizarra tarda ~1.6 s en desplegarse (.is-in + transición 1.5 s): Urito aparece justo después
+    const arm = () => setTimeout(() => { unrolled = true; q(); }, reduceMotion ? 0 : 1700);
     if (hang.classList.contains('is-in')) arm();
     else new MutationObserver((m, o) => { if (hang.classList.contains('is-in')) { o.disconnect(); arm(); } }).observe(hang, { attributes: true, attributeFilter: ['class'] });
   })();
