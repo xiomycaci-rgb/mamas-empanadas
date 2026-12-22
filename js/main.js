@@ -322,13 +322,44 @@
     else { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { seen(); io.disconnect(); } }, { threshold: 0.25 }); io.observe(board); }
   })();
 
-  /* ---------- Historia: retrato con rebote y luego los 4 globos uno a uno (IntersectionObserver, threshold .25) ---------- */
+  /* ---------- Historia: la postal rebota y cada globo aparece con rebote y se «escribe» (0.8 s) uno tras otro ---------- */
   (function story() {
     const el = document.getElementById('story');
     if (!el) return;
-    const go = () => el.classList.add('is-in');
-    if (reduceMotion || !('IntersectionObserver' in window)) { go(); return; }
-    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { go(); io.disconnect(); } }, { threshold: 0.25 });
+    const bubs = [...el.querySelectorAll('.bub')];
+    const showAll = () => { el.classList.add('is-in'); bubs.forEach((b) => b.classList.add('is-shown')); };
+    if (reduceMotion || !('IntersectionObserver' in window)) { showAll(); return; }
+    const TYPE = 800, GAP = 350, POP = 200;
+    const typeIn = (p, done) => {
+      const words = p.textContent.split(/(\s+)/);
+      p.textContent = '';
+      const chars = [];
+      words.forEach((w) => {
+        if (/^\s+$/.test(w)) { p.appendChild(document.createTextNode(' ')); return; }
+        const sw = document.createElement('span'); sw.className = 'tw-w';
+        [...w].forEach((ch) => { const c = document.createElement('span'); c.className = 'tw-c'; c.textContent = ch; sw.appendChild(c); chars.push(c); });
+        p.appendChild(sw);
+      });
+      const t0 = performance.now();
+      const step = (now) => {
+        const n = Math.min(chars.length, Math.ceil(((now - t0) / TYPE) * chars.length));
+        for (let i = 0; i < n; i++) chars[i].classList.add('on');
+        if (n < chars.length) requestAnimationFrame(step); else done();
+      };
+      requestAnimationFrame(step);
+    };
+    const play = () => {
+      el.classList.add('is-in');
+      let i = 0;
+      const next = () => {
+        const b = bubs[i++];
+        if (!b) return;
+        b.classList.add('is-shown');
+        setTimeout(() => typeIn(b.querySelector('p'), () => setTimeout(next, GAP)), POP);
+      };
+      setTimeout(next, 600);          /* primero la postal (0.55 s) */
+    };
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { play(); io.disconnect(); } }, { threshold: 0.25 });
     io.observe(el);
   })();
 
