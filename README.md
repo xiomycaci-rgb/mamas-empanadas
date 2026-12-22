@@ -2,6 +2,10 @@
 
 Sitio estático (HTML + CSS + JS), sin build. Vaasankatu 11, Kallio, Helsinki.
 
+## Subir a GitHub + Vercel
+1. Descomprime el zip y sube **el contenido** de la carpeta `mamas-empanadas` (que `index.html` quede en la raíz del repo).
+2. En Vercel: Import Project → framework **Other**, sin build command y sin output directory.
+
 ## Qué editar
 - Textos EN/FI: objeto `I18N` en `js/main.js`.
 - Colores: variables en `:root` de `css/styles.css`.
@@ -11,3 +15,6 @@ Sitio estático (HTML + CSS + JS), sin build. Vaasankatu 11, Kallio, Helsinki.
 
 ## Pizarra de vinos (`#local`)
 Recreación de la pizarra VINOS del local sobre la misma pared naranja (HTML/CSS/JS, sin imágenes nuevas): filtros en tiza, carta con precios en €, nota de maridaje al pasar el cursor o tocar un vino (textos en `I18N`, claves `pair.*` y `vinos.*`) e invitación «Step into the orange room on Vaasankatu». El cartel de bambú se despliega al llegar con scroll (solo si `scrollY > 150` y el borde superior del cartel entra en el 70 % de la ventana; sin temporizadores, despliegue de 1.1 s). Las máscaras/tipografías `Amatic SC` y `Caveat` se cargan desde Google Fonts.
+
+## Historia (`#story`)
+«The story behind Mama's»: retrato (`assets/hero/owner.png`) + 4 globos de diálogo con textos provisionales editables en `I18N` (`story.b1`–`story.b4`, EN/FI). Al llegar con scroll (`IntersectionObserver`, `threshold: .25`) el retrato rebota (.55 s) y los globos entran uno a uno con 350 ms de pausa. Respeta `prefers-reduced-motion`.

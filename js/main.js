@@ -55,6 +55,12 @@
       'vinos.inv.title': 'Step into the orange room on Vaasankatu',
       'vinos.inv.body': 'Natural wines, house pours from 6 € and bar snacks to share alongside handmade empanadas. Walk-ins always welcome.',
       'vinos.inv.cta': 'Find us in Kallio',
+      'story.kicker': 'THE STORY BEHIND MAMA’S',
+      'story.label': 'From Argentina to Kallio',
+      'story.b1': 'People always ask who ‘Mama’ is...',
+      'story.b2': 'It started in my mother’s kitchen in Argentina, folding empanadas by hand every Sunday.',
+      'story.b3': 'When I moved to Helsinki, I missed that smell of warm dough, sweet corn and good wine.',
+      'story.b4': 'So we opened our little orange room in Kallio. Same family recipes, baked fresh every morning.',
       'cat.title': 'Catering & Boxes',
       'cat.lead': 'Empanadas for office lunches, launches and parties anywhere in Helsinki. Handmade and easy to share.',
       'cat.f1.t': 'Office lunches',
@@ -134,6 +140,12 @@
       'vinos.inv.title': 'Astu oranssiin huoneeseen Vaasankadulla',
       'vinos.inv.body': 'Luonnonviinejä, talon laseja 6 eurosta ja naposteltavaa jaettavaksi käsintehtyjen empanadojen kanssa. Kävelijät aina tervetulleita.',
       'vinos.inv.cta': 'Löydä meille Kalliossa',
+      'story.kicker': 'MAMA’S-TARINA',
+      'story.label': 'Argentiinasta Kallioon',
+      'story.b1': 'Ihmiset kysyvät aina, kuka se ‘Mama’ oikein on...',
+      'story.b2': 'Kaikki alkoi äitini keittiöstä Argentiinassa, jossa taittelimme empanadoja käsin joka sunnuntai.',
+      'story.b3': 'Kun muutin Helsinkiin, kaipasin lämpimän taikinan, makean maissin ja hyvän viinin tuoksua.',
+      'story.b4': 'Niinpä avasimme pienen oranssin huoneemme Kallioon. Samat perhereseptit, paistettuna tuoreeltaan joka aamu.',
       'cat.title': 'Catering ja boxit',
       'cat.lead': 'Empanadoja toimistolounaille, julkaisuihin ja juhliin kaikkialle Helsinkiin. Käsintehtyjä ja helppo jakaa.',
       'cat.f1.t': 'Toimistolounaat',
@@ -308,6 +320,16 @@
     const seen = () => board.classList.add('is-in');
     if (reduceMotion || !('IntersectionObserver' in window)) seen();
     else { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { seen(); io.disconnect(); } }, { threshold: 0.25 }); io.observe(board); }
+  })();
+
+  /* ---------- Historia: retrato con rebote y luego los 4 globos uno a uno (IntersectionObserver, threshold .25) ---------- */
+  (function story() {
+    const el = document.getElementById('story');
+    if (!el) return;
+    const go = () => el.classList.add('is-in');
+    if (reduceMotion || !('IntersectionObserver' in window)) { go(); return; }
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { go(); io.disconnect(); } }, { threshold: 0.25 });
+    io.observe(el);
   })();
 
   function onScroll() {
