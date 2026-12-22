@@ -374,16 +374,17 @@
     setTimeout(() => (copyBtn.textContent = t('plan.copy')), 1800);
   });
 
-  /* ---------- Menú: se despliega al llegar ---------- */
+  /* ---------- Menú: el cartel crema queda ENROLLADO hasta que el usuario baja a verlo ----------
+     se abre solo si window.scrollY > 150 Y el borde superior del cartel entra en el 70 % visible de la ventana; sin temporizadores */
   const menuHang = document.getElementById('menuHang');
   if (menuHang) {
-    const open = () => menuHang.classList.add('is-in');
-    if (reduceMotion || !('IntersectionObserver' in window)) open();
-    else {
-      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { open(); io.disconnect(); } }, { rootMargin: '-120px 0px', threshold: 0.2 });
-      io.observe(menuHang);
-      setTimeout(open, 8000);
-    }
+    const open = () => { menuHang.classList.add('is-in'); window.removeEventListener('scroll', check); window.removeEventListener('resize', check); };
+    const check = () => {
+      if (menuHang.classList.contains('is-in')) return;
+      if (window.scrollY > 150 && menuHang.getBoundingClientRect().top < window.innerHeight * 0.7) open();
+    };
+    if (reduceMotion) open();
+    else { window.addEventListener('scroll', check, { passive: true }); window.addEventListener('resize', check); check(); }
   }
 
   /* ---------- Manifiesto: las palabras se iluminan (crema .25 → sólido) de izquierda a derecha al bajar ---------- */
