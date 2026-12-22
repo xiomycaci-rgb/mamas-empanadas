@@ -40,6 +40,21 @@
       'local.p2': 'Come for a quick bite after work or stay for a glass. Kallio is right outside the door.',
       'local.note': 'cheers',
       'local.cta': 'Find us',
+      'vinos.f.all': 'All',
+      'vinos.f.house': 'House (6 €)',
+      'vinos.f.rw': 'Red & White',
+      'vinos.f.ro': 'Rosé & Orange',
+      'vinos.f.snack': 'Bar Snacks',
+      'vinos.foot': 'Tap a wine for a pairing',
+      'pair.tr': 'Perfect match for Tradicional',
+      'pair.qq': 'Pairs great with Quatro Quesos',
+      'pair.vd': 'Fresh with Verde',
+      'pair.sn1': 'Nibble while the empanadas bake',
+      'pair.sn2': 'Lovely next to Quatro Quesos',
+      'pair.sn3': 'Perfect alongside any empanada',
+      'vinos.inv.title': 'Step into the orange room on Vaasankatu',
+      'vinos.inv.body': 'Natural wines, house pours from 6 € and bar snacks to share alongside handmade empanadas. Walk-ins always welcome.',
+      'vinos.inv.cta': 'Find us in Kallio',
       'cat.title': 'Catering & Boxes',
       'cat.lead': 'Empanadas for office lunches, launches and parties anywhere in Helsinki. Handmade and easy to share.',
       'cat.f1.t': 'Office lunches',
@@ -104,6 +119,21 @@
       'local.p2': 'Tule pikaiselle haukkaukselle työpäivän jälkeen tai jää lasilliselle. Kallio on heti oven takana.',
       'local.note': 'kippis',
       'local.cta': 'Löydä meille',
+      'vinos.f.all': 'Kaikki',
+      'vinos.f.house': 'Talon viinit (6 €)',
+      'vinos.f.rw': 'Puna- ja valkoviinit',
+      'vinos.f.ro': 'Rosé ja oranssi',
+      'vinos.f.snack': 'Naposteltavaa',
+      'vinos.foot': 'Napauta viiniä ja näe sopiva pari',
+      'pair.tr': 'Täydellinen pari Tradicionalille',
+      'pair.qq': 'Sopii hienosti Quatro Quesosin kanssa',
+      'pair.vd': 'Raikas Verden kanssa',
+      'pair.sn1': 'Näpräile, kun empanadat paistuvat',
+      'pair.sn2': 'Ihana Quatro Quesosin vierellä',
+      'pair.sn3': 'Sopii jokaisen empanadan kanssa',
+      'vinos.inv.title': 'Astu oranssiin huoneeseen Vaasankadulla',
+      'vinos.inv.body': 'Luonnonviinejä, talon laseja 6 eurosta ja naposteltavaa jaettavaksi käsintehtyjen empanadojen kanssa. Kävelijät aina tervetulleita.',
+      'vinos.inv.cta': 'Löydä meille Kalliossa',
       'cat.title': 'Catering ja boxit',
       'cat.lead': 'Empanadoja toimistolounaille, julkaisuihin ja juhliin kaikkialle Helsinkiin. Käsintehtyjä ja helppo jakaa.',
       'cat.f1.t': 'Toimistolounaat',
@@ -247,18 +277,40 @@
   const dock = document.getElementById('dock');
   const hero = document.querySelector('.hero');
 
-  const glass = document.getElementById('glass');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function glassFill() {
-    if (reduceMotion) { glass.style.setProperty('--fill', 1); return; }
-    const top = glass.getBoundingClientRect().top, vh = window.innerHeight;
-    const start = vh * 0.95, end = vh * 0.3;
-    const p = Math.min(1, Math.max(0, (start - top) / (start - end)));
-    glass.style.setProperty('--fill', p.toFixed(3));
-  }
+  /* ---------- Pizarra de vinos: filtros, maridaje al pasar/tocar, subrayado a tiza ---------- */
+  (function chalkboard() {
+    const board = document.getElementById('chalkboard');
+    if (!board) return;
+    const groups = [...board.querySelectorAll('.cg')];
+    const cols = [...board.querySelectorAll('.cb-col')];
+    const rows = [...board.querySelectorAll('.cw')];
+    const touch = window.matchMedia('(hover: none)').matches;
+    const setOn = (li, on) => { li.classList.toggle('is-on', on); li.querySelector('.cw-row').setAttribute('aria-expanded', String(on)); };
+    const closeAll = (except) => rows.forEach((li) => { if (li !== except) setOn(li, false); });
+    rows.forEach((li) => {
+      const btn = li.querySelector('.cw-row');
+      btn.addEventListener('click', () => { if (!touch) return; const on = !li.classList.contains('is-on'); closeAll(li); setOn(li, on); });
+      if (!touch) {
+        li.addEventListener('pointerenter', () => { closeAll(li); setOn(li, true); });
+        li.addEventListener('pointerleave', () => setOn(li, false));
+      }
+      btn.addEventListener('focus', () => { if (btn.matches(':focus-visible')) { closeAll(li); setOn(li, true); } });
+      btn.addEventListener('blur', () => setOn(li, false));
+    });
+    document.querySelectorAll('.vf').forEach((b) => b.addEventListener('click', () => {
+      const f = b.dataset.f;
+      document.querySelectorAll('.vf').forEach((x) => { const on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', String(on)); });
+      closeAll();
+      groups.forEach((g) => { const show = f === 'all' || g.dataset.g === f; g.hidden = !show; if (show) { g.classList.remove('cg-in'); void g.offsetWidth; g.classList.add('cg-in'); } });
+      cols.forEach((c) => { c.hidden = !c.querySelector('.cg:not([hidden])'); });
+    }));
+    const seen = () => board.classList.add('is-in');
+    if (reduceMotion || !('IntersectionObserver' in window)) seen();
+    else { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { seen(); io.disconnect(); } }, { threshold: 0.25 }); io.observe(board); }
+  })();
 
   function onScroll() {
-    glassFill();
     const past = hero.getBoundingClientRect().bottom < 120;
     header.classList.toggle('is-scrolled', window.scrollY > 12);   // fondo crema sólido en cuanto se hace scroll
     dock.classList.toggle('is-visible', past);
@@ -328,7 +380,7 @@
     const open = () => menuHang.classList.add('is-in');
     if (reduceMotion || !('IntersectionObserver' in window)) open();
     else {
-      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { open(); io.disconnect(); } }, { rootMargin: '0px 0px -18% 0px' });
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { open(); io.disconnect(); } }, { rootMargin: '-120px 0px', threshold: 0.2 });
       io.observe(menuHang);
       setTimeout(open, 8000);
     }
