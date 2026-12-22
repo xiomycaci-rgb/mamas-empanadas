@@ -120,7 +120,8 @@
       <p class="hero-sub rise" data-i18n="hero.sub">Family recipes, baked fresh daily. Dine in at our cosy wine bar or order catering across Helsinki.</p>
       <div class="hero-actions rise">
         <a class="btn btn--cream" href="#empanadas" data-i18n="hero.cta1">See the empanadas</a>
-        <a class="btn btn--outline-cream" href="#catering" data-i18n="hero.cta2">Catering &amp; Boxes</a>
+        <a class="btn btn--outline-cream" href="#catering" data-open-tab="box" data-i18n="hero.cta2">Catering &amp; Boxes</a>
+        <a class="btn btn--outline-cream" href="#catering" data-open-tab="table" data-i18n="hero.cta3">Book a Table</a>
       </div>
     </div>
 
@@ -332,7 +333,11 @@
     <aside class="vinos-invite">
       <h3 data-i18n="vinos.inv.title">Step into the orange room on Vaasankatu</h3>
       <p data-i18n="vinos.inv.body">Natural wines, house pours from 6 € and bar snacks to share alongside handmade empanadas. Walk-ins always welcome.</p>
-      <a class="btn btn--cream" href="#visit" data-i18n="vinos.inv.cta">Find us in Kallio</a>
+      <div class="vinos-cta">
+        <a class="btn btn--cream" href="#catering" data-open-tab="table" data-i18n="hero.cta3">Book a Table</a>
+        <a class="btn btn--outline-cream" href="#catering" data-open-tab="box" data-i18n="hero.cta2">Catering &amp; Boxes</a>
+        <a class="btn btn--outline-cream" href="#visit" data-i18n="vinos.inv.cta">Find us in Kallio</a>
+      </div>
     </aside>
   </div>
 </section>
@@ -356,56 +361,152 @@
   </div>
 </section>
 
-<!-- ============ CATERING ============ -->
-<section class="section section--cream" id="catering" aria-labelledby="cat-title">
-  <div class="catering">
-    <div class="cat-text">
-      <h2 id="cat-title" data-i18n="cat.title">Catering &amp; Boxes</h2>
-      <p class="lead" data-i18n="cat.lead">Empanadas for office lunches, launches and parties anywhere in Helsinki. Handmade and easy to share.</p>
-      <ul class="formats">
-        <li><h3 data-i18n="cat.f1.t">Office lunches</h3><p data-i18n="cat.f1.d">A tray for the team, with a vegan option for everyone who needs one.</p></li>
-        <li><h3 data-i18n="cat.f2.t">Events &amp; parties</h3><p data-i18n="cat.f2.d">Platters for launches, birthdays and gatherings of any size.</p></li>
-        <li><h3 data-i18n="cat.f3.t">Boxes to go</h3><p data-i18n="cat.f3.d">Ready-to-share boxes, simple to carry and serve.</p></li>
-      </ul>
+<!-- ============ PEDIDOS · CATERING · RESERVAS (centro interactivo sobre la pared naranja) ============ -->
+<section class="order" id="catering" aria-labelledby="order-title">
+  <div class="order-head">
+    <h2 id="order-title" data-o="title">Order, Catering &amp; Table Booking</h2>
+    <p data-o="lead">Freshly baked boxes for pickup, event catering across Helsinki, Espoo &amp; Vantaa, or a cosy table in Kallio.</p>
+  </div>
+
+  <div class="order-card" id="orderCard">
+    <div class="o-tabs" role="tablist" aria-label="Order, catering and table booking">
+      <button type="button" role="tab" class="o-tab is-on" id="tab-box" data-tab="box" aria-controls="panel-box" aria-selected="true"><span data-o="tab.box">Build Your Box</span> <small data-o="tab.box.s">(6 or 12+)</small></button>
+      <button type="button" role="tab" class="o-tab" id="tab-catering" data-tab="catering" aria-controls="panel-catering" aria-selected="false" tabindex="-1"><span data-o="tab.cat">Event &amp; Office Catering</span></button>
+      <button type="button" role="tab" class="o-tab" id="tab-table" data-tab="table" aria-controls="panel-table" aria-selected="false" tabindex="-1"><span data-o="tab.table">Book a Table in Kallio</span></button>
     </div>
 
-    <div class="planner" aria-labelledby="plan-title">
-      <h3 id="plan-title" data-i18n="plan.title">Plan your order</h3>
+    <!-- ===== TAB 1 · BUILD YOUR BOX ===== -->
+    <div class="o-panel" id="panel-box" role="tabpanel" aria-labelledby="tab-box">
+      <div class="box-grid">
+        <div class="box-ctl">
+          <div class="quick">
+            <button type="button" class="q-btn" data-quick="6"><span data-o="box.q6">Box of 6</span> <b>(33,00 €)</b></button>
+            <button type="button" class="q-btn" data-quick="12"><span data-o="box.q12">Box of 12</span> <b>(66,00 €)</b></button>
+          </div>
+          <ul class="flv" id="flvList">
+            <li class="flv-row" data-flavor="tradicional"><img src="assets/tradicional-solid.png" alt="" width="354" height="275" loading="lazy"><div class="flv-t"><strong>Tradicional</strong><span>5,50 € <em data-o="each">each</em></span></div><div class="o-step"><button type="button" class="o-minus" aria-label="Remove Tradicional">−</button><output class="o-qty" aria-live="polite">0</output><button type="button" class="o-plus" aria-label="Add Tradicional">+</button></div></li>
+            <li class="flv-row" data-flavor="quatro-quesos"><img src="assets/quatro-quesos-solid.png" alt="" width="371" height="266" loading="lazy"><div class="flv-t"><strong>Quatro Quesos</strong><span>5,50 € <em data-o="each">each</em></span></div><div class="o-step"><button type="button" class="o-minus" aria-label="Remove Quatro Quesos">−</button><output class="o-qty" aria-live="polite">0</output><button type="button" class="o-plus" aria-label="Add Quatro Quesos">+</button></div></li>
+            <li class="flv-row" data-flavor="verde"><img src="assets/verde-solid.png" alt="" width="350" height="287" loading="lazy"><div class="flv-t"><strong>Verde</strong><span>5,50 € <em data-o="each">each</em></span></div><div class="o-step"><button type="button" class="o-minus" aria-label="Remove Verde">−</button><output class="o-qty" aria-live="polite">0</output><button type="button" class="o-plus" aria-label="Add Verde">+</button></div></li>
+            <li class="flv-row flv-row--vegan" data-flavor="humita"><img src="assets/humita.png" alt="" width="389" height="255" loading="lazy"><div class="flv-t"><strong>Humita Vegan</strong><span>5,50 € <em data-o="each">each</em></span></div><div class="o-step"><button type="button" class="o-minus" aria-label="Remove Humita Vegan">−</button><output class="o-qty" aria-live="polite">0</output><button type="button" class="o-plus" aria-label="Add Humita Vegan">+</button></div></li>
+          </ul>
+          <p class="o-note" data-o="box.note">Minimum 6 empanadas. Every box includes chimichurri, habanero and lemon-yogurt sauces. Prices include VAT 13.5 %.</p>
+          <div class="o-fields o-fields--2">
+            <label class="o-f"><span data-o="f.name">Name</span><input type="text" id="boxName" autocomplete="name" required></label>
+            <label class="o-f"><span data-o="box.pickup">Pickup day &amp; time</span><input type="text" id="boxPickup" placeholder="e.g. Friday 12:30"></label>
+          </div>
+        </div>
 
-      <label class="field" for="guests">
-        <span data-i18n="plan.guests">Guests</span>
-        <output id="guestsOut">20</output>
-      </label>
-      <input type="range" id="guests" min="5" max="200" step="5" value="20">
-
-      <fieldset class="occ">
-        <legend data-i18n="plan.occ">Occasion</legend>
-        <label><input type="radio" name="occ" value="2"><span data-i18n="plan.snack">Snacks</span></label>
-        <label><input type="radio" name="occ" value="3" checked><span data-i18n="plan.meal">Full meal</span></label>
-      </fieldset>
-
-      <div class="field field--stepper">
-        <label for="veganGuests" data-i18n="plan.vegan">Vegan guests</label>
-        <div class="stepper">
-          <button type="button" id="vMinus" aria-label="−1">−</button>
-          <input type="number" id="veganGuests" min="0" max="200" value="0" inputmode="numeric">
-          <button type="button" id="vPlus" aria-label="+1">+</button>
+        <div class="box-vis">
+          <div class="kbox" id="kbox" aria-hidden="true">
+            <svg class="kb-back" viewBox="0 0 400 300" focusable="false"><path d="M62 100 20 86 0 170 22 205Z" fill="#C79B62" stroke="#7A5428" stroke-width="2.5" stroke-linejoin="round"/><path d="M338 100 380 86 400 170 378 205Z" fill="#C79B62" stroke="#7A5428" stroke-width="2.5" stroke-linejoin="round"/><path d="M62 100h276L322 26H78Z" fill="#B58850" stroke="#7A5428" stroke-width="2.5" stroke-linejoin="round"/><path d="M62 100h276l40 105H22Z" fill="#7B5126" stroke="#5A3A18" stroke-width="2.5" stroke-linejoin="round"/><path d="M62 100h276l6 16H56Z" fill="#5E3C1B" opacity=".55"/></svg>
+            <div class="kb-items" id="kbItems"></div>
+            <svg class="kb-front" viewBox="0 0 400 300" focusable="false"><path d="M22 205h356l-10 85H32Z" fill="#D9AC6E" stroke="#7A5428" stroke-width="2.5" stroke-linejoin="round"/><path d="M22 205h356" stroke="#F0CF9B" stroke-width="5" stroke-linecap="round"/><path d="M176 205h48l-2 85h-44Z" fill="#F4E2BB" opacity=".55"/><rect x="104" y="222" width="192" height="58" rx="8" fill="#FDEFD6" stroke="#B52418" stroke-width="1.6"/><image href="assets/logo-nav.png" x="144" y="226" width="112" height="50"/></svg>
+          </div>
+          <div class="kb-count" aria-live="polite">
+            <p class="kb-n"><b id="kbN">0</b> / <span id="kbCap">6</span> <span data-o="box.emp">empanadas</span></p>
+            <div class="kb-bar" aria-hidden="true"><i id="kbBar"></i></div>
+            <p class="kb-total"><span data-o="box.total">Total</span> <b id="kbEur">0,00 €</b></p>
+            <p class="kb-hint" id="kbHint" data-o="box.hint0">Add at least 6 empanadas to send your order.</p>
+          </div>
+          <button type="button" class="btn btn--red" id="boxSend" disabled data-o="box.send">Send Box Order</button>
+          <p class="o-fine"><span data-o="box.pickupAt">Pickup at</span> Vaasankatu 11, Kallio</p>
         </div>
       </div>
+    </div>
 
-      <div class="result" aria-live="polite">
-        <p class="big" id="resTotal">About 60 empanadas</p>
-        <p id="resVegan" class="res-vegan"></p>
-      </div>
-      <p class="hint" data-i18n="plan.hint">A rough guide. We confirm the real numbers when you call.</p>
+    <!-- ===== TAB 2 · EVENT & OFFICE CATERING ===== -->
+    <div class="o-panel" id="panel-catering" role="tabpanel" aria-labelledby="tab-catering" hidden>
+      <div class="cat-grid">
+        <div class="cat-ctl">
+          <div class="cg-guests">
+            <label class="o-f"><span data-o="cat.guests">Number of guests</span>
+              <div class="o-step o-step--lg"><button type="button" id="gMinus" aria-label="−5">−</button><input type="number" id="cGuests" min="1" max="500" value="20" inputmode="numeric"><button type="button" id="gPlus" aria-label="+5">+</button></div>
+            </label>
+            <button type="button" class="btn btn--ghost-red" id="cSuggest" data-o="cat.suggest">Suggest quantities for guests</button>
+          </div>
+          <p class="o-note" id="cSuggestNote" data-o="cat.sugnote">We count 2,5 empanadas per person, then suggest sides to go with them.</p>
+          <ul class="crow" id="cRows">
+            <li class="c-row" data-item="emp" data-price="5.5"><div class="c-t"><strong data-o="cat.emp">Empanadas</strong><span>5,50 € <em data-o="each">each</em></span></div><div class="o-step"><button type="button" class="o-minus" aria-label="−">−</button><output class="o-qty">50</output><button type="button" class="o-plus" aria-label="+">+</button></div></li>
+            <li class="c-row" data-item="salad" data-price="30"><div class="c-t"><strong data-o="cat.salad">Fresh Green or Bulgur Salad</strong><span>30,00 € <em data-o="each2">each</em> <select id="cSaladKind" aria-label="Salad type"><option value="Fresh green salad">Fresh green</option><option value="Bulgur salad">Bulgur</option></select></span></div><div class="o-step"><button type="button" class="o-minus" aria-label="−">−</button><output class="o-qty">0</output><button type="button" class="o-plus" aria-label="+">+</button></div></li>
+            <li class="c-row" data-item="cheese" data-price="65"><div class="c-t"><strong data-o="cat.cheese">Whole Basque Cheesecake GF/LF</strong><span>65,00 € · <span data-o="cat.cheese.s">serves 12</span></span></div><div class="o-step"><button type="button" class="o-minus" aria-label="−">−</button><output class="o-qty">0</output><button type="button" class="o-plus" aria-label="+">+</button></div></li>
+            <li class="c-row" data-item="tira" data-price="55"><div class="c-t"><strong data-o="cat.tira">Alcohol-free Tiramisu</strong><span>55,00 € · <span data-o="cat.tira.s">serves 8</span></span></div><div class="o-step"><button type="button" class="o-minus" aria-label="−">−</button><output class="o-qty">0</output><button type="button" class="o-plus" aria-label="+">+</button></div></li>
+          </ul>
+          <div class="deliv" role="radiogroup" aria-label="Delivery or pickup">
+            <button type="button" class="dv is-on" role="radio" aria-checked="true" data-deliv="25"><b data-o="cat.delivery">Delivery</b><span>25,00 € · Helsinki, Espoo, Vantaa</span></button>
+            <button type="button" class="dv" role="radio" aria-checked="false" data-deliv="0"><b data-o="cat.pickup">Free Pickup</b><span>0,00 € · Vaasankatu 11</span></button>
+          </div>
+        </div>
 
-      <div class="planner-actions">
-        <a class="btn btn--solid" href="tel:+358451594995"><span data-i18n="plan.call">Call</span> +358 451 594 995</a>
-        <button type="button" class="btn btn--ghost" id="copyReq" data-i18n="plan.copy">Copy my request</button>
+        <aside class="cat-sum" aria-live="polite">
+          <h3 data-o="cat.sumtitle">Your quote</h3>
+          <ul class="sum-lines" id="sumLines"></ul>
+          <div class="sum-tot"><span data-o="cat.total">Total (incl. VAT 13,5 %)</span><b id="sumTotal">0,00 €</b></div>
+          <p class="sum-sub"><span data-o="cat.vat">of which VAT</span> <span id="sumVat">0,00 €</span></p>
+          <p class="sum-pp"><span data-o="cat.pp">Cost per person</span> <b id="sumPP">0,00 €</b></p>
+        </aside>
       </div>
+
+      <form class="quote" id="quoteForm" novalidate>
+        <h3 data-o="cat.formtitle">Tell us about your event</h3>
+        <div class="o-fields o-fields--3">
+          <label class="o-f"><span data-o="f.name">Name</span><input type="text" name="name" autocomplete="name" required></label>
+          <label class="o-f"><span data-o="f.company">Company</span><input type="text" name="company" autocomplete="organization"></label>
+          <label class="o-f"><span data-o="f.email">Email</span><input type="email" name="email" autocomplete="email" required></label>
+          <label class="o-f"><span data-o="f.date">Event Date</span><input type="date" name="date" id="qDate" required></label>
+          <label class="o-f o-f--wide"><span data-o="f.notes">Notes</span><input type="text" name="notes" placeholder="Allergies, delivery address, timing…"></label>
+        </div>
+        <button type="submit" class="btn btn--red" data-o="cat.send">Request Catering Quote</button>
+      </form>
+      <div class="o-confirm" id="quoteDone" hidden></div>
+    </div>
+
+    <!-- ===== TAB 3 · BOOK A TABLE ===== -->
+    <div class="o-panel" id="panel-table" role="tabpanel" aria-labelledby="tab-table" hidden>
+      <form class="book" id="bookForm" novalidate>
+        <div class="book-grid">
+          <fieldset class="chips"><legend data-o="bk.guests">Guests</legend>
+            <div class="chip-row" id="bkGuests" role="radiogroup">
+              <button type="button" class="chip" role="radio" aria-checked="false" data-v="2">2</button>
+              <button type="button" class="chip" role="radio" aria-checked="false" data-v="3">3</button>
+              <button type="button" class="chip" role="radio" aria-checked="false" data-v="4">4</button>
+              <button type="button" class="chip" role="radio" aria-checked="false" data-v="6">6</button>
+              <button type="button" class="chip" role="radio" aria-checked="false" data-v="8+">8+</button>
+            </div>
+          </fieldset>
+          <label class="o-f"><span data-o="bk.date">Date</span><input type="date" id="bkDate" required></label>
+          <fieldset class="chips chips--wide"><legend data-o="bk.time">Time</legend>
+            <div class="chip-row" id="bkTime" role="radiogroup">
+              <button type="button" class="chip" role="radio" aria-checked="false" data-v="16:00">16:00</button>
+              <button type="button" class="chip" role="radio" aria-checked="false" data-v="17:30">17:30</button>
+              <button type="button" class="chip" role="radio" aria-checked="false" data-v="19:00">19:00</button>
+              <button type="button" class="chip" role="radio" aria-checked="false" data-v="20:30">20:30</button>
+            </div>
+          </fieldset>
+          <label class="o-f"><span data-o="f.name">Name</span><input type="text" id="bkName" autocomplete="name" required></label>
+          <label class="o-f"><span data-o="f.email">Email</span><input type="email" id="bkEmail" autocomplete="email" required></label>
+        </div>
+        <label class="wine"><input type="checkbox" id="bkWine"><span data-o="bk.wine">Save a bottle of natural wine for our table</span></label>
+        <p class="o-err" id="bkErr" role="alert" hidden></p>
+        <button type="submit" class="btn btn--red" data-o="bk.send">Confirm Table Request</button>
+        <p class="o-fine"><span data-o="bk.where">We will be waiting at</span> Vaasankatu 11, Kallio</p>
+      </form>
+      <div class="o-confirm" id="bookDone" hidden></div>
     </div>
   </div>
 </section>
+
+<!-- modal de confirmación -->
+<div class="o-modal" id="oModal" role="dialog" aria-modal="true" aria-labelledby="oModalT" hidden>
+  <div class="o-modal-card">
+    <img class="o-modal-art" src="assets/tradicional-solid.png" alt="" width="354" height="275">
+    <h3 id="oModalT"></h3>
+    <div class="o-modal-body" id="oModalB"></div>
+    <div class="o-modal-actions">
+      <a class="btn btn--red" id="oModalMail" href="#" data-o="m.mail">Open email draft</a>
+      <button type="button" class="btn btn--ghost-red" id="oModalClose" data-o="m.close">Close</button>
+    </div>
+  </div>
+</div>
 
 <!-- ============ VISIT ============ -->
 <section class="section section--ink" id="visit" aria-labelledby="visit-title">
@@ -436,9 +537,10 @@
     <span class="vs-track"><span class="vs-knob"></span></span>
     <span class="vs-label" data-i18n="vegan">Vegan Mode</span>
   </button>
-  <a class="btn btn--solid btn--sm" href="#catering" data-i18n="dock.cta" tabindex="-1">Catering</a>
+  <a class="btn btn--solid btn--sm" href="#catering" data-open-tab="box" data-i18n="dock.cta" tabindex="-1">Catering</a>
 </div>
 
 <script src="js/main.js"></script>
+<script src="js/orders.js"></script>
 </body>
 </html>
