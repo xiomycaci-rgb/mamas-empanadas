@@ -28,6 +28,7 @@
     'cat.sumtitle': 'Tarjouksesi', 'cat.total': 'Yhteensä (sis. ALV 13,5 %)', 'cat.vat': 'josta ALV', 'cat.pp': 'Hinta per henkilö',
     'cat.formtitle': 'Kerro tapahtumastasi', 'cat.send': 'Pyydä cateringtarjous',
     'bk.guests': 'Vieraita', 'bk.date': 'Päivä', 'bk.time': 'Aika', 'bk.wine': 'Varaa pöytäämme pullo luonnonviiniä', 'bk.send': 'Vahvista pöytävaraus', 'bk.where': 'Odotamme sinua osoitteessa',
+    'rv.eyebrow': 'Oikeita arvosteluja Kalliosta', 'rv.on': 'Googlessa', 'rv.reviews': 'arvostelua', 'rv.ver': 'Vahvistettu Google-arvostelu', 'rv.more': 'Lue kaikki arvostelut tai kirjoita omasi Googlessa',
     'm.mail': 'Avaa sähköpostiluonnos', 'm.close': 'Sulje'
   };
   const EN = {};
@@ -300,6 +301,13 @@
     $('#bookEdit').addEventListener('click', () => { done.hidden = true; bf.hidden = false; });
     openMail(href);
   });
+
+  /* ---------- Reseñas: tarjetas escalonadas al llegar (IntersectionObserver, threshold .25) ---------- */
+  const rv = $('#rvGrid');
+  if (rv) {
+    if (!('IntersectionObserver' in window)) rv.classList.add('is-in');
+    else { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { rv.classList.add('is-in'); io.disconnect(); } }), { threshold: 0.25 }); io.observe(rv); }
+  }
 
   renderBox(); renderCat();
   if (document.documentElement.lang === 'fi') applyLang();
