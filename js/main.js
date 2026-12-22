@@ -248,8 +248,8 @@
       b.setAttribute('aria-pressed', String(b.dataset.lang === next));
     });
     document.title = next === 'fi'
-      ? 'Mama’s Empanadas · Käsintehdyt argentiinalaiset empanadat ja viini Helsingissä'
-      : 'Mama’s Empanadas · Handmade Argentine Empanadas & Wine in Helsinki';
+      ? 'Mama’s Empanadas — Käsintehdyt argentiinalaiset empanadat ja viini Kalliossa'
+      : 'Mama’s Empanadas — Handmade Argentine Empanadas & Wine in Kallio';
     store.set('mamas-lang', next);
     if (window.__buildManifesto) window.__buildManifesto();
     if (window.__uritoRefresh) window.__uritoRefresh();
